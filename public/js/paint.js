@@ -39,8 +39,15 @@ function fit(g, text, x, y, w, h, size, weight = 700, color = INK) {
 const ICON = {
   event_tide(g) { g.lineWidth = 11; for (const y of [-24, 4, 32]) { g.beginPath(); for (let x = -46; x <= 46; x += 2) g.lineTo(x, y + Math.sin(x / 7.5) * 9); g.stroke(); } },
   event_post(g) { g.rotate(.45); g.beginPath(); g.roundRect(-20, -18, 40, 66, 14); g.fill(); g.fillRect(-9, -40, 18, 28); g.fillStyle = '#e2a24a'; g.fillRect(-8, -52, 16, 13); g.fillStyle = SIGN; g.fillRect(-10, 0, 20, 30); },
-  event_chance(g) { const C = ['#e8315b', '#f8b91c', '#22a7b8', '#8a3fc0', '#f0701f', '#3aa655', '#1c56b0', '#fff3d6']; C.forEach((c, k) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 46, k * Math.PI / 4, (k + 1) * Math.PI / 4); g.fill(); }); g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 46, 0, 7); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(0, 0, 10, 0, 7); g.fill(); g.beginPath(); g.moveTo(-9, -60); g.lineTo(9, -60); g.lineTo(0, -38); g.fill(); },
+  event_chance(g) { const C = ['#e8315b', '#f8b91c', '#22a7b8', '#8a3fc0', '#f0701f', '#23a84a', '#1c56b0', '#fff3d6']; C.forEach((c, k) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 46, k * Math.PI / 4, (k + 1) * Math.PI / 4); g.fill(); }); g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 46, 0, 7); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(0, 0, 10, 0, 7); g.fill(); g.beginPath(); g.moveTo(-9, -60); g.lineTo(9, -60); g.lineTo(0, -38); g.fill(); },
   event_chest(g) { g.beginPath(); g.moveTo(-46, -4); g.lineTo(0, -48); g.lineTo(46, -4); g.fill(); g.fillStyle = '#d9a94f'; g.fillRect(-30, -4, 60, 28); g.fillStyle = INK; g.fillRect(-7, 2, 14, 22); g.fillRect(-54, 24, 108, 7); for (const x of [-46, -22, 22, 46]) { g.beginPath(); g.arc(x, 38, 6, 0, 7); g.fill(); g.fillRect(x - 5, 42, 10, 14); } },
+  event_postcard(g) { g.strokeStyle = INK; g.lineWidth = 6; g.fillStyle = SIGN; g.beginPath(); g.roundRect(-48, -32, 96, 64, 8); g.fill(); g.stroke(); g.fillStyle = '#e8472c'; g.fillRect(20, -22, 18, 20); g.fillStyle = INK; g.fillRect(-2, -24, 4, 48); for (const y of [-14, 0, 14]) g.fillRect(-38, y - 2, 28, 5); g.fillRect(12, 8, 26, 5); g.fillRect(12, 18, 20, 5); },
+  event_luggage(g) { g.fillStyle = '#b86a3a'; g.beginPath(); g.roundRect(-44, -20, 88, 62, 10); g.fill(); g.fillStyle = INK; g.fillRect(-28, -20, 9, 62); g.fillRect(19, -20, 9, 62); g.lineWidth = 8; g.strokeStyle = INK; g.beginPath(); g.roundRect(-16, -40, 32, 22, 8); g.stroke(); g.fillStyle = '#f2c230'; g.beginPath(); g.arc(0, 12, 11, 0, 7); g.fill(); },
+  event_signal(g) { g.lineWidth = 9; g.beginPath(); g.arc(-8, 6, 34, .2, 2.6); g.closePath(); g.fill(); g.fillRect(-14, 34, 12, 16); for (const r of [16, 30, 44]) { g.beginPath(); g.arc(4, -8, r, -1.5, -.1); g.stroke(); } },
+  event_cargo(g) { g.fillStyle = '#e8762c'; g.beginPath(); g.roundRect(-40, -36, 80, 78, 10); g.fill(); g.fillStyle = INK; g.fillRect(-40, -22, 80, 9); g.fillRect(-40, 20, 80, 9); g.fillStyle = '#8fe6ff'; g.beginPath(); g.arc(0, 4, 13, 0, 7); g.fill(); },
+  rocket(g) { g.beginPath(); g.moveTo(0, -52); g.bezierCurveTo(26, -30, 24, 8, 16, 26); g.lineTo(-16, 26); g.bezierCurveTo(-24, 8, -26, -30, 0, -52); g.fill(); g.beginPath(); g.moveTo(-18, 2); g.lineTo(-36, 34); g.lineTo(-14, 28); g.moveTo(18, 2); g.lineTo(36, 34); g.lineTo(14, 28); g.fill(); g.fillStyle = '#f0701f'; g.beginPath(); g.moveTo(-9, 32); g.lineTo(0, 54); g.lineTo(9, 32); g.fill(); g.fillStyle = '#8fe6ff'; g.beginPath(); g.arc(0, -14, 9, 0, 7); g.fill(); },
+  bus(g) { g.beginPath(); g.roundRect(-46, -30, 92, 56, 10); g.fill(); g.fillStyle = SIGN; for (const x of [-38, -14, 10]) g.fillRect(x, -20, 20, 18); g.fillStyle = INK; for (const x of [-26, 26]) { g.beginPath(); g.arc(x, 30, 12, 0, 7); g.fill(); } },
+  cart(g) { for (let k = 0; k < 6; k++) { g.fillStyle = k % 2 ? SIGN : '#e8472c'; g.fillRect(-48 + k * 16, -46, 16, 18); } g.fillStyle = INK; g.fillRect(-40, -28, 5, 30); g.fillRect(35, -28, 5, 30); g.fillRect(-44, 0, 88, 28); for (const x of [-24, 24]) { g.beginPath(); g.arc(x, 36, 12, 0, 7); g.fill(); } },
   transit(g) { g.beginPath(); g.moveTo(-48, 12); g.lineTo(48, 12); g.lineTo(32, 40); g.lineTo(-34, 40); g.fill(); g.fillRect(-28, -10, 52, 18); g.fillRect(-14, -26, 28, 14); g.fillRect(4, -46, 10, 20); },
   train(g) { g.beginPath(); g.roundRect(-30, -46, 60, 74, 16); g.fill(); g.fillStyle = SIGN; g.fillRect(-20, -32, 40, 24); g.beginPath(); g.arc(-15, 12, 6, 0, 7); g.arc(15, 12, 6, 0, 7); g.fill(); g.lineWidth = 7; g.beginPath(); g.moveTo(-18, 30); g.lineTo(-32, 50); g.moveTo(18, 30); g.lineTo(32, 50); g.stroke(); },
   plane(g) { g.rotate(.6); g.beginPath(); g.roundRect(-7, -50, 14, 96, 7); g.fill(); g.beginPath(); g.moveTo(0, -14); g.lineTo(48, 18); g.lineTo(48, 28); g.lineTo(0, 12); g.lineTo(-48, 28); g.lineTo(-48, 18); g.fill(); g.beginPath(); g.moveTo(0, 28); g.lineTo(20, 44); g.lineTo(20, 50); g.lineTo(-20, 50); g.lineTo(-20, 44); g.fill(); },
@@ -67,14 +74,14 @@ export function spaceTexture(s, group, cur, pin) {
     } else {
       if (pin) { g.fillStyle = '#fff3d6'; g.fillRect(0, 0, w, h); banig(g, w, h); } else rr(g, 14, 14, w - 28, h - 28, 26, null, INK + '40', 5);
       g.save(); g.translate(w / 2, 128); g.scale(1.45, 1.45); g.fillStyle = g.strokeStyle = s.type === 'event' ? '#0f6f78' : INK; g.lineCap = 'round';
-      (ICON[{ lrt: 'train', mrt: 'train', naia: 'plane', meralco: 'power', maynilad: 'tap', luxury: 'gem' }[s.model]] || ICON[`event_${s.deck}`] || ICON[s.type] || ICON.event_tide)(g); g.restore();
+      (ICON[{ lrt: 'train', mrt: 'train', naia: 'plane', meralco: 'power', maynilad: 'tap', luxury: 'gem', train: 'train', busway: 'bus', foodtruck: 'bus', plane: 'plane', kariton: 'cart', sorbetes: 'cart', balutan: 'cart', souvenir: 'cart', shuttle: 'rocket', elevator: 'rocket', wormhole: 'rocket', starferry: 'rocket', dam: 'tap', oxygen: 'tap', solar: 'power', windfarm: 'power', lpg: 'power', ricecooker: 'power' }[s.model]] || ICON[`event_${s.deck}`] || ICON[s.type] || ICON.event_tide)(g); g.restore();
       fit(g, s.name, w / 2, s.type === 'event' ? (pin ? 300 : 306) : 280, w - 50, 116, 50, 800);
       if (s.price || s.amount) fit(g, s.price ? cur + brief(s.price) : 'Pay ' + cur + brief(s.amount), w / 2, pin ? 366 : 384, w - 60, 44, 40, 700);
     }
   });
 }
-export function cornerTexture(s, cur, pass, pin, brigName) {
-  const bg = pin ? { start: '#fcd116', brig: '#8fb8d8', rest: '#7fc18f', patrol: '#ef6a5a' }[s.type] : { start: '#f2c230', brig: '#8fa3a8', rest: '#ef8f73', patrol: '#4c86c9' }[s.type];
+export function cornerTexture(s, cur, pass, pin, brigName, theme) {
+  const bg = theme === 'space' ? { start: '#f2a23c', brig: '#8f86d8', rest: '#5fc4c8', patrol: '#e8605a' }[s.type] : pin ? { start: '#fcd116', brig: '#8fb8d8', rest: '#7fc18f', patrol: '#ef6a5a' }[s.type] : { start: '#f2c230', brig: '#8fa3a8', rest: '#ef8f73', patrol: '#4c86c9' }[s.type];
   const sub = pin ? { start: `Sahod! Collect ${cur}${pass.toLocaleString('en')}`, brig: 'Dalaw lang (just visiting)', rest: 'Tambay muna', patrol: `Diretso sa ${brigName}` }[s.type] : { start: `Collect ${cur}${pass} each time you pass`, brig: 'Just visiting, unless you are not', rest: 'Take the day off', patrol: `Go straight to ${brigName}` }[s.type];
   return canvas(440, 440, (g, w) => {
     g.fillStyle = bg; g.fillRect(0, 0, w, w);
@@ -92,7 +99,7 @@ export function deedTexture(s, group, cur, note) {
     fit(g, s.name, w / 2, 126, w - 110, 170, 82, 800, light ? INK : '#fff');
     const rows = s.type === 'property'
       ? [['Rent', s.rent[0]], ['With the full set', s.rent[0] * 2], ...[1, 2, 3, 4].map(n => [n === 1 ? '1 house' : n + ' houses', s.rent[n]]), ['Landmark', s.rent[5]]]
-      : s.type === 'transit' ? s.rent.map((r, i) => [i ? `${i + 1} ferries` : '1 ferry', r])
+      : s.type === 'transit' ? s.rent.map((r, i) => [i ? `${i + 1} rides` : '1 ride', r])
         : s.multiplier.map((m, i) => [i ? 'Both utilities' : 'One utility', `${m.toLocaleString('en')} × dice`]);
     const step = Math.min(68, 440 / rows.length);
     rows.forEach(([a, v], i) => {
@@ -105,7 +112,7 @@ export function deedTexture(s, group, cur, note) {
   });
 }
 export function cardTexture(title, text, deck) {
-  const c = { post: '#e9b44c', chance: '#f0701f', chest: '#1f8a4c' }[deck] || '#2b93a0';
+  const c = { post: '#e9b44c', chance: '#f0701f', chest: '#1f8a4c', postcard: '#5fb8d8', luggage: '#f2c98a', signal: '#a89af0', cargo: '#c9d0e4' }[deck] || '#2b93a0';
   return canvas(860, 560, (g, w, h) => {
     rr(g, 6, 6, w - 12, h - 12, 44, SIGN, INK, 10);
     g.save(); g.beginPath(); g.roundRect(24, 24, 230, h - 48, 30); g.clip(); g.fillStyle = c; g.fillRect(0, 0, 260, h);

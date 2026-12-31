@@ -1,8 +1,10 @@
 // The six playing pieces. Every model faces +x and stands on y = 0.
 import * as THREE from 'three';
+import { withKind } from './surface.js';
 import { mesh, box, cyl, ball, group, lathe, mat } from './kit.js';
 import { PINAS_GAIT, PINAS_PIECES } from './pinas.js';
 import { MODERN_GAIT, MODERN_PIECES } from './modern.js';
+import { LOOK_GAIT, SPACE_PIECES, WORLD_PIECES } from './looks.js';
 import { Box3 } from 'three';
 const P = Math.PI;
 
@@ -61,7 +63,8 @@ const build = {
   },
 };
 export const PIECES = Object.keys(build), PIECES_PINAS = Object.keys({ ...PINAS_PIECES, ...MODERN_PIECES });
-Object.assign(build, PINAS_PIECES, MODERN_PIECES);
+export const SETS = { '': PIECES, pinas: PIECES_PINAS, world: [...Object.keys(WORLD_PIECES), ...PIECES], space: Object.keys(SPACE_PIECES) };
+Object.assign(build, PINAS_PIECES, MODERN_PIECES, WORLD_PIECES, SPACE_PIECES);
 
 /** How each piece travels one space; t runs 0..1. */
 export const GAIT = {
@@ -70,19 +73,19 @@ export const GAIT = {
   fox: t => ({ y: .75 * Math.sin(t * P), rz: .55 * Math.cos(t * P) * Math.sin(t * P) ** .5, sy: 1 + .1 * Math.sin(t * P) }),
   teapot: t => ({ y: .26 * Math.abs(Math.sin(t * P * 2)), rx: .28 * Math.sin(t * P * 2) }),
   kite: t => ({ y: .95 * Math.sin(t * P), rx: .3 * Math.sin(t * P * 2), rz: -.2 * Math.sin(t * P) }),
-  ...PINAS_GAIT, ...MODERN_GAIT,
+  ...PINAS_GAIT, ...MODERN_GAIT, ...LOOK_GAIT,
   cactus: t => ({ y: .55 * Math.max(0, Math.sin((t * 1.3 - .15) * P)), sy: 1 + (t < .12 || t > .88 ? -.24 : .13 * Math.sin(t * P)) }),
 };
 
 export function makePiece(kind, color) {
-  const body = build[kind]();
+  const body = withKind(['kalabaw', 'tarsier', 'agila', 'fox', 'cactus'].includes(kind) ? 'plush' : ['mango', 'halohalo'].includes(kind) ? 'food' : 'toy', build[kind]);
   const root = group(mesh(cyl(.5, .54, .1, 36), mat(color, { roughness: .4 }), [0, .05, 0]), body);
   body.position.y = .1; root.scale.setScalar(1.12);
   root.userData = { body, kind };
   return root;
 }
 // Where a rider sits, as [forward, up, sideways]; other pieces use the top of the model.
-const SEAT = { jeepney: [-.2, .9, 0], tricycle: [-.1, 1.0, 0], bangka: [-.3, .2, 0], salakot: [0, .72, 0], mango: [0, .82, 0], parol: [0, .12, .3], ejeep: [-.1, .84, 0], habal: [-.18, .46, 0], kalabaw: [-.05, .84, 0], tarsier: [-.02, .98, 0], halohalo: [0, .82, 0], agila: [-.12, .84, 0], tugboat: [-.02, .74, 0], lantern: [0, .9, 0], fox: [-.08, .6, 0], teapot: [0, .7, 0], kite: [-.32, .1, 0], cactus: [0, 1.0, 0] };
+const SEAT = { airplane: [-.05, .64, 0], balloon: [0, 1.32, 0], suitcase: [0, .74, 0], camera: [0, .7, 0], globe: [0, 1.06, 0], taxicab: [-.05, .66, 0], rocketship: [-.06, .1, .42], ufo: [0, .76, 0], rover: [-.06, .5, 0], satellite: [0, .72, 0], robot: [0, .97, 0], comet: [.15, .86, 0], jeepney: [-.2, .9, 0], tricycle: [-.1, 1.0, 0], bangka: [-.3, .2, 0], salakot: [0, .72, 0], mango: [0, .82, 0], parol: [0, .12, .3], ejeep: [-.1, .84, 0], habal: [-.18, .46, 0], kalabaw: [-.05, .84, 0], tarsier: [-.02, .98, 0], halohalo: [0, .82, 0], agila: [-.12, .84, 0], tugboat: [-.02, .74, 0], lantern: [0, .9, 0], fox: [-.08, .6, 0], teapot: [0, .7, 0], kite: [-.32, .1, 0], cactus: [0, 1.0, 0] };
 export function mount(piece, rider) {
   const u = piece.userData; if (u.rider) u.body.remove(u.rider); u.rider = null; if (!rider) return;
   const s = SEAT[u.kind] || [0, new Box3().setFromObject(u.body).max.y, 0]; rider.scale.setScalar(.6); rider.position.set(s[0], s[1], s[2]); u.body.add(rider); u.rider = rider;

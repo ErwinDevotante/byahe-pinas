@@ -1,7 +1,7 @@
 // Rules engine. No DOM, no 3D: the same file will run inside the Durable Object.
 // act(state, board, action) returns { state, events }. The host animates events.
 
-import { CARD_IDS, GOALS, GOAL_IDS, NEWS, flavour, lend, newsOf, unit } from './extras.js';
+import { CARD_IDS, GOALS, GOAL_IDS, newsList, lend, newsOf, unit } from './extras.js';
 
 export const secureRandom = () => {
   const a = new Uint32Array(1);
@@ -22,7 +22,13 @@ export function checkBoard(b) {
   const e = [], num = (v, path, min = 0) => { if (typeof v !== 'number' || !isFinite(v) || v < min) e.push(`${path} must be a number of ${min} or more`); };
   const str = (v, path) => { if (typeof v !== 'string' || !v.trim() || v.length > 200) e.push(`${path} must be text of 1 to 200 characters`); };
   if (!b || typeof b !== 'object') return ['The file is not a board object'];
-  if (b.theme !== undefined && b.theme !== 'pinas') e.push('theme must be "pinas", or left out');
+  if (b.theme !== undefined && !['pinas', 'world', 'space'].includes(b.theme)) e.push('theme must be "pinas", "world" or "space", or left out');
+  if (b.look !== undefined && !['manila', 'luzon', 'visayas', 'kain', 'asia', 'europe'].includes(b.look)) e.push('look must be manila, luzon, visayas, kain, asia or europe, or left out');
+  if (b.look && b.theme !== (['asia', 'europe'].includes(b.look) ? 'world' : 'pinas')) e.push(`look "${b.look}" does not go with this theme`);
+  if (b.news !== undefined) {
+    if (!Array.isArray(b.news) || !b.news.length || b.news.length > 40) e.push('news must be a list of 1 to 40 entries');
+    else b.news.forEach((n, i) => { const p = `news[${i}]`, f = n?.effect; str(n?.title, p + '.title'); str(n?.text, p + '.text'); if (!f || typeof f !== 'object') return e.push(`${p}.effect is missing`); for (const k of ['rent', 'pass', 'build']) if (f[k] !== undefined) { num(f[k], `${p}.effect.${k}`); if (f[k] > 5) e.push(`${p}.effect.${k} must be 5 or less`); } for (const k of ['types', 'models']) if (f[k] !== undefined && (!Array.isArray(f[k]) || !f[k].every(x => typeof x === 'string'))) e.push(`${p}.effect.${k} must be a list of names`); if (n.sky !== undefined && !['', 'rain', 'dark', 'fiesta'].includes(n.sky)) e.push(`${p}.sky must be rain, dark, fiesta or empty`); });
+  }
   if (b.schemaVersion !== 1) e.push('schemaVersion must be 1');
   str(b.name, 'name');
   str(b.currency?.symbol, 'currency.symbol'); num(b.currency?.startingCash, 'currency.startingCash', 1); num(b.currency?.passStart, 'currency.passStart');
@@ -243,7 +249,7 @@ export function act(prev, b, action, rnd = secureRandom) {
     st.played = false;
     st.phase = 'roll'; st.doubles = 0; st.again = false;
     emit('turn', { p: st.turn, round: st.round });
-    if (wrap && st.options.extras) { st.news = st.round % 2 ? null : Math.floor(rnd() * NEWS[flavour(b)].length); emit('news', { n: st.news }); }
+    if (wrap && st.options.extras) { st.news = st.round % 2 ? null : Math.floor(rnd() * newsList(b).length); emit('news', { n: st.news }); }
   };
 
   const award = (p, i, amount, why) => {

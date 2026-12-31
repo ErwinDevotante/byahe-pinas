@@ -1,0 +1,832 @@
+{
+ "schemaVersion": 1,
+ "name": "Visayas at Mindanao",
+ "theme": "pinas",
+ "look": "visayas",
+ "currency": {
+  "symbol": "₱",
+  "startingCash": 1800000,
+  "passStart": 220000
+ },
+ "rules": {
+  "brigFine": 60000,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "Tahimik",
+   "color": "#8b4a2b",
+   "buildCost": 60000
+  },
+  {
+   "id": "set2",
+   "name": "Panay at Negros",
+   "color": "#4fb3d9",
+   "buildCost": 60000
+  },
+  {
+   "id": "set3",
+   "name": "Silangan",
+   "color": "#d9408f",
+   "buildCost": 110000
+  },
+  {
+   "id": "set4",
+   "name": "Bohol",
+   "color": "#ef8a1f",
+   "buildCost": 110000
+  },
+  {
+   "id": "set5",
+   "name": "Hilagang Mindanao",
+   "color": "#d3222c",
+   "buildCost": 160000
+  },
+  {
+   "id": "set6",
+   "name": "Kanluran",
+   "color": "#e8c51c",
+   "buildCost": 160000
+  },
+  {
+   "id": "set7",
+   "name": "Timog Mindanao",
+   "color": "#1f9d55",
+   "buildCost": 210000
+  },
+  {
+   "id": "set8",
+   "name": "Paraiso",
+   "color": "#1c56b0",
+   "buildCost": 210000
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "GO"
+  },
+  {
+   "id": "guimaras",
+   "type": "property",
+   "name": "Guimaras",
+   "model": "guimaras",
+   "group": "set1",
+   "price": 70000,
+   "mortgage": 35000,
+   "rent": [
+    5000,
+    25000,
+    75000,
+    175000,
+    225000,
+    275000
+   ]
+  },
+  {
+   "id": "card-0",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "siquijor",
+   "type": "property",
+   "name": "Siquijor",
+   "model": "siquijor",
+   "group": "set1",
+   "price": 80000,
+   "mortgage": 40000,
+   "rent": [
+    6000,
+    30000,
+    85000,
+    200000,
+    255000,
+    310000
+   ]
+  },
+  {
+   "id": "kalibo",
+   "type": "property",
+   "name": "Kalibo",
+   "model": "kalibo",
+   "group": "set2",
+   "price": 110000,
+   "mortgage": 55000,
+   "rent": [
+    9000,
+    40000,
+    120000,
+    285000,
+    365000,
+    445000
+   ]
+  },
+  {
+   "id": "cebu-ferry",
+   "type": "transit",
+   "name": "Cebu Ferry",
+   "model": "roro",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "terminal-fee",
+   "type": "tax",
+   "name": "Terminal Fee",
+   "model": "bir",
+   "amount": 150000
+  },
+  {
+   "id": "iloilo-city",
+   "type": "property",
+   "name": "Iloilo City",
+   "model": "iloilo",
+   "group": "set2",
+   "price": 115000,
+   "mortgage": 60000,
+   "rent": [
+    9000,
+    45000,
+    125000,
+    300000,
+    380000,
+    465000
+   ]
+  },
+  {
+   "id": "bacolod",
+   "type": "property",
+   "name": "Bacolod",
+   "model": "bacolod",
+   "group": "set2",
+   "price": 130000,
+   "mortgage": 65000,
+   "rent": [
+    10000,
+    50000,
+    140000,
+    335000,
+    430000,
+    525000
+   ]
+  },
+  {
+   "id": "card-1",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "Kulungan"
+  },
+  {
+   "id": "san-juanico",
+   "type": "property",
+   "name": "San Juanico",
+   "model": "sanjuanico",
+   "group": "set3",
+   "price": 150000,
+   "mortgage": 75000,
+   "rent": [
+    12000,
+    60000,
+    170000,
+    400000,
+    515000,
+    625000
+   ]
+  },
+  {
+   "id": "kalanggaman",
+   "type": "property",
+   "name": "Kalanggaman",
+   "model": "kalanggaman",
+   "group": "set3",
+   "price": 155000,
+   "mortgage": 80000,
+   "rent": [
+    12000,
+    60000,
+    175000,
+    415000,
+    530000,
+    645000
+   ]
+  },
+  {
+   "id": "ormoc-geothermal",
+   "type": "utility",
+   "name": "Ormoc Geothermal",
+   "model": "meralco",
+   "price": 160000,
+   "mortgage": 80000,
+   "multiplier": [
+    5000,
+    11000
+   ]
+  },
+  {
+   "id": "dumaguete",
+   "type": "property",
+   "name": "Dumaguete",
+   "model": "dumaguete",
+   "group": "set3",
+   "price": 170000,
+   "mortgage": 85000,
+   "rent": [
+    14000,
+    65000,
+    190000,
+    455000,
+    580000,
+    710000
+   ]
+  },
+  {
+   "id": "mactan-airport",
+   "type": "transit",
+   "name": "Mactan Airport",
+   "model": "naia",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "chocolate-hills",
+   "type": "property",
+   "name": "Chocolate Hills",
+   "model": "chocolate",
+   "group": "set4",
+   "price": 190000,
+   "mortgage": 95000,
+   "rent": [
+    16000,
+    75000,
+    220000,
+    525000,
+    670000,
+    820000
+   ]
+  },
+  {
+   "id": "card-2",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "loboc-river",
+   "type": "property",
+   "name": "Loboc River",
+   "model": "loboc",
+   "group": "set4",
+   "price": 195000,
+   "mortgage": 100000,
+   "rent": [
+    16000,
+    80000,
+    225000,
+    540000,
+    690000,
+    840000
+   ]
+  },
+  {
+   "id": "panglao",
+   "type": "property",
+   "name": "Panglao",
+   "model": "panglao",
+   "group": "set4",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    17000,
+    85000,
+    245000,
+    580000,
+    745000,
+    905000
+   ]
+  },
+  {
+   "id": "rest",
+   "type": "rest",
+   "name": "Tambayan"
+  },
+  {
+   "id": "butuan",
+   "type": "property",
+   "name": "Butuan",
+   "model": "butuan",
+   "group": "set5",
+   "price": 230000,
+   "mortgage": 115000,
+   "rent": [
+    20000,
+    95000,
+    275000,
+    655000,
+    840000,
+    1025000
+   ]
+  },
+  {
+   "id": "card-3",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "camiguin",
+   "type": "property",
+   "name": "Camiguin",
+   "model": "camiguin",
+   "group": "set5",
+   "price": 235000,
+   "mortgage": 120000,
+   "rent": [
+    20000,
+    95000,
+    280000,
+    670000,
+    855000,
+    1045000
+   ]
+  },
+  {
+   "id": "cagayan-de-oro",
+   "type": "property",
+   "name": "Cagayan de Oro",
+   "model": "cdo",
+   "group": "set5",
+   "price": 250000,
+   "mortgage": 125000,
+   "rent": [
+    21000,
+    105000,
+    300000,
+    715000,
+    910000,
+    1110000
+   ]
+  },
+  {
+   "id": "habal-habal-line",
+   "type": "transit",
+   "name": "Habal-habal Line",
+   "model": "busway",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "zamboanga",
+   "type": "property",
+   "name": "Zamboanga",
+   "model": "zamboanga",
+   "group": "set6",
+   "price": 270000,
+   "mortgage": 135000,
+   "rent": [
+    24000,
+    115000,
+    335000,
+    795000,
+    1015000,
+    1235000
+   ]
+  },
+  {
+   "id": "cotabato",
+   "type": "property",
+   "name": "Cotabato",
+   "model": "cotabato",
+   "group": "set6",
+   "price": 275000,
+   "mortgage": 140000,
+   "rent": [
+    24000,
+    115000,
+    340000,
+    810000,
+    1035000,
+    1260000
+   ]
+  },
+  {
+   "id": "maria-cristina-falls",
+   "type": "utility",
+   "name": "Maria Cristina Falls",
+   "model": "dam",
+   "price": 160000,
+   "mortgage": 80000,
+   "multiplier": [
+    5000,
+    11000
+   ]
+  },
+  {
+   "id": "lake-sebu",
+   "type": "property",
+   "name": "Lake Sebu",
+   "model": "lakesebu",
+   "group": "set6",
+   "price": 290000,
+   "mortgage": 145000,
+   "rent": [
+    26000,
+    125000,
+    360000,
+    850000,
+    1090000,
+    1330000
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Huli Ka!"
+  },
+  {
+   "id": "general-santos",
+   "type": "property",
+   "name": "General Santos",
+   "model": "gensan",
+   "group": "set7",
+   "price": 310000,
+   "mortgage": 155000,
+   "rent": [
+    28000,
+    135000,
+    395000,
+    940000,
+    1200000,
+    1465000
+   ]
+  },
+  {
+   "id": "mount-apo",
+   "type": "property",
+   "name": "Mount Apo",
+   "model": "apo",
+   "group": "set7",
+   "price": 315000,
+   "mortgage": 160000,
+   "rent": [
+    29000,
+    135000,
+    400000,
+    955000,
+    1220000,
+    1485000
+   ]
+  },
+  {
+   "id": "card-4",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "davao-city",
+   "type": "property",
+   "name": "Davao City",
+   "model": "davao",
+   "group": "set7",
+   "price": 330000,
+   "mortgage": 165000,
+   "rent": [
+    30000,
+    145000,
+    420000,
+    1000000,
+    1280000,
+    1555000
+   ]
+  },
+  {
+   "id": "davao-boat-lines",
+   "type": "transit",
+   "name": "Davao Boat Lines",
+   "model": "ferry",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "pearl-shopping",
+   "type": "tax",
+   "name": "Pearl Shopping",
+   "model": "luxury",
+   "amount": 90000
+  },
+  {
+   "id": "siargao",
+   "type": "property",
+   "name": "Siargao",
+   "model": "siargao",
+   "group": "set8",
+   "price": 365000,
+   "mortgage": 185000,
+   "rent": [
+    34000,
+    165000,
+    475000,
+    1135000,
+    1455000,
+    1770000
+   ]
+  },
+  {
+   "id": "card-5",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "boracay",
+   "type": "property",
+   "name": "Boracay",
+   "model": "boracay",
+   "group": "set8",
+   "price": 420000,
+   "mortgage": 210000,
+   "rent": [
+    39000,
+    190000,
+    550000,
+    1305000,
+    1675000,
+    2040000
+   ]
+  }
+ ],
+ "decks": {
+  "chance": [
+   {
+    "text": "Hala bira! Go to Kalibo.",
+    "effect": {
+     "type": "moveTo",
+     "space": "kalibo"
+    }
+   },
+   {
+    "text": "Cloud 9 is firing. Paddle out to Siargao.",
+    "effect": {
+     "type": "moveTo",
+     "space": "siargao"
+    }
+   },
+   {
+    "text": "Durian tasting sa Davao. Bahala ang katabi mo.",
+    "effect": {
+     "type": "moveTo",
+     "space": "davao-city"
+    }
+   },
+   {
+    "text": "Kinansela ang bangka. Take the nearest ride at double fare.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "Umurong ang alon. Go back 3 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -3
+    }
+   },
+   {
+    "text": "Nahuli mo ang pinakamalaking tuna. Collect ₱150,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 150000
+    }
+   },
+   {
+    "text": "Tour guide for a day. Collect ₱60,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 60000
+    }
+   },
+   {
+    "text": "Nahulog sa dagat ang cellphone. Pay ₱70,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 70000
+    }
+   },
+   {
+    "text": "Pakain sa piyesta. Pay each player ₱30,000.",
+    "effect": {
+     "type": "payEach",
+     "amount": 30000
+    }
+   },
+   {
+    "text": "Nagtapon ng basura sa beach. Go to Kulungan.",
+    "effect": {
+     "type": "goBrig"
+    }
+   }
+  ],
+  "chest": [
+   {
+    "text": "Uwi muna. Advance to GO.",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Umaani ng mangga. Collect ₱100,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 100000
+    }
+   },
+   {
+    "text": "Natagpuan ang perlas. Collect ₱200,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 200000
+    }
+   },
+   {
+    "text": "Remittance from Tiya. Collect ₱50,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 50000
+    }
+   },
+   {
+    "text": "Sinulog street food stall. Collect ₱25,000 from each player.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 25000
+    }
+   },
+   {
+    "text": "Excess baggage: dalawang sakong dried mangoes. Pay ₱40,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 40000
+    }
+   },
+   {
+    "text": "Sunburn cream, extra large. Pay ₱15,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 15000
+    }
+   },
+   {
+    "text": "Storm shutters. Pay ₱25,000 per house and ₱100,000 per landmark.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 25000,
+     "landmark": 100000
+    }
+   },
+   {
+    "text": "The mayor loves your singing. Get out of Kulungan free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "Diving certificate, may cash prize pa. Collect ₱30,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 30000
+    }
+   }
+  ]
+ },
+ "news": [
+  {
+   "title": "Fiesta after fiesta",
+   "text": "Kalibo, Iloilo City and Bacolod charge double.",
+   "effect": {
+    "models": [
+     "kalibo",
+     "iloilo",
+     "bacolod"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Summer rush",
+   "text": "Boracay, Siargao and Panglao charge double.",
+   "effect": {
+    "models": [
+     "boracay",
+     "siargao",
+     "panglao"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Gale warning",
+   "text": "No boats out. Beach rents are halved.",
+   "effect": {
+    "models": [
+     "boracay",
+     "siargao",
+     "panglao",
+     "kalanggaman",
+     "camiguin"
+    ],
+    "rent": 0.5
+   },
+   "sky": "rain"
+  },
+  {
+   "title": "Seat sale",
+   "text": "Rides earn half this round.",
+   "effect": {
+    "types": [
+     "transit"
+    ],
+    "rent": 0.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Tuna season",
+   "text": "General Santos and Davao City charge double.",
+   "effect": {
+    "models": [
+     "gensan",
+     "davao"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Plant shutdown",
+   "text": "Utilities earn nothing.",
+   "effect": {
+    "types": [
+     "utility"
+    ],
+    "rent": 0
+   },
+   "sky": "dark"
+  },
+  {
+   "title": "Good harvest",
+   "text": "GO pays half as much again.",
+   "effect": {
+    "pass": 1.5
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Bayanihan",
+   "text": "Neighbours help. Buildings cost half.",
+   "effect": {
+    "build": 0.5
+   },
+   "sky": ""
+  }
+ ]
+}

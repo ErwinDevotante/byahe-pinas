@@ -9,7 +9,7 @@ import qrcode from '../js/vendor/qrcode.js';
 const $ = id => document.getElementById(id), page = $('page');
 const el = (tag, props = {}, ...kids) => { const { css, ...p } = props, n = Object.assign(document.createElement(tag), p); for (const k in css) n.style.setProperty(k, css[k]); n.append(...kids.filter(k => k != null && k !== false)); return n; };
 const btn = (t, f, cls = '', off = false) => el('button', { textContent: t, className: cls, disabled: off, onclick: f });
-const img = p => `../img/${p}.png`, NAMES = { ejeep: 'E-jeepney', habal: 'Habal-habal', halohalo: 'Halo-halo' }, title = s => NAMES[s] || s[0].toUpperCase() + s.slice(1);
+const img = p => `../img/${p}.png`, NAMES = { ejeep: 'E-jeepney', habal: 'Habal-habal', halohalo: 'Halo-halo', airplane: 'Plane', taxicab: 'Taxi', rocketship: 'Rocket', ufo: 'UFO' }, title = s => NAMES[s] || s[0].toUpperCase() + s.slice(1);
 const COLORS = ['#f0674e', '#f6bf26', '#4f93ea', '#a67be0', '#6fbf4b', '#f58cb4'];
 let code = location.hash.slice(1).toUpperCase(), net, token, door, board, lobby, state, seat, busy = false, busyUntil = 0, tab = 'turn', hammerAt = 0, up = true, piece, name = store.get('dr-name') || '';
 let draft = null, offer = null, deal = null, scanning = null, lastCash = null , aim = null, race = null, giveUp = false, turnEnds = 0, autoEnd = !!store.get('dr-autoend'), endTimer, log = [];

@@ -1,0 +1,829 @@
+{
+ "schemaVersion": 1,
+ "name": "World Tour",
+ "theme": "world",
+ "currency": {
+  "symbol": "$",
+  "startingCash": 1800,
+  "passStart": 220
+ },
+ "rules": {
+  "brigFine": 60,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "North Africa",
+   "color": "#1f9e93",
+   "buildCost": 60
+  },
+  {
+   "id": "set2",
+   "name": "Latin America",
+   "color": "#ee6a4c",
+   "buildCost": 60
+  },
+  {
+   "id": "set3",
+   "name": "Wide horizons",
+   "color": "#7d5bbe",
+   "buildCost": 110
+  },
+  {
+   "id": "set4",
+   "name": "Ancient wonders",
+   "color": "#d4920f",
+   "buildCost": 110
+  },
+  {
+   "id": "set5",
+   "name": "Old Europe",
+   "color": "#5a9e3a",
+   "buildCost": 160
+  },
+  {
+   "id": "set6",
+   "name": "Bay cities",
+   "color": "#d4487f",
+   "buildCost": 160
+  },
+  {
+   "id": "set7",
+   "name": "Skylines",
+   "color": "#3f63b5",
+   "buildCost": 210
+  },
+  {
+   "id": "set8",
+   "name": "Bright lights",
+   "color": "#a3263a",
+   "buildCost": 210
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "Departures"
+  },
+  {
+   "id": "marrakech",
+   "type": "property",
+   "name": "Marrakech",
+   "model": "marrakech",
+   "group": "set1",
+   "price": 70,
+   "mortgage": 35,
+   "rent": [
+    5,
+    25,
+    75,
+    175,
+    225,
+    275
+   ]
+  },
+  {
+   "id": "card-0",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "cairo",
+   "type": "property",
+   "name": "Cairo",
+   "model": "cairo",
+   "group": "set1",
+   "price": 80,
+   "mortgage": 40,
+   "rent": [
+    6,
+    30,
+    85,
+    200,
+    255,
+    310
+   ]
+  },
+  {
+   "id": "havana",
+   "type": "property",
+   "name": "Havana",
+   "model": "havana",
+   "group": "set2",
+   "price": 110,
+   "mortgage": 55,
+   "rent": [
+    9,
+    40,
+    120,
+    285,
+    365,
+    445
+   ]
+  },
+  {
+   "id": "atlantic-liner",
+   "type": "transit",
+   "name": "Atlantic Liner",
+   "model": "ferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "visa-fees",
+   "type": "tax",
+   "name": "Visa Fees",
+   "model": "customs",
+   "amount": 150
+  },
+  {
+   "id": "cusco",
+   "type": "property",
+   "name": "Cusco",
+   "model": "cusco",
+   "group": "set2",
+   "price": 115,
+   "mortgage": 60,
+   "rent": [
+    9,
+    45,
+    125,
+    300,
+    380,
+    465
+   ]
+  },
+  {
+   "id": "mexico-city",
+   "type": "property",
+   "name": "Mexico City",
+   "model": "mexico",
+   "group": "set2",
+   "price": 130,
+   "mortgage": 65,
+   "rent": [
+    10,
+    50,
+    140,
+    335,
+    430,
+    525
+   ]
+  },
+  {
+   "id": "card-1",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "Held at Customs"
+  },
+  {
+   "id": "nairobi",
+   "type": "property",
+   "name": "Nairobi",
+   "model": "nairobi",
+   "group": "set3",
+   "price": 150,
+   "mortgage": 75,
+   "rent": [
+    12,
+    60,
+    170,
+    400,
+    515,
+    625
+   ]
+  },
+  {
+   "id": "petra",
+   "type": "property",
+   "name": "Petra",
+   "model": "petra",
+   "group": "set3",
+   "price": 155,
+   "mortgage": 80,
+   "rent": [
+    12,
+    60,
+    175,
+    415,
+    530,
+    645
+   ]
+  },
+  {
+   "id": "coastal-wind-farm",
+   "type": "utility",
+   "name": "Coastal Wind Farm",
+   "model": "windfarm",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "cape-town",
+   "type": "property",
+   "name": "Cape Town",
+   "model": "capetown",
+   "group": "set3",
+   "price": 170,
+   "mortgage": 85,
+   "rent": [
+    14,
+    65,
+    190,
+    455,
+    580,
+    710
+   ]
+  },
+  {
+   "id": "trans-desert-rail",
+   "type": "transit",
+   "name": "Trans-Desert Rail",
+   "model": "train",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "athens",
+   "type": "property",
+   "name": "Athens",
+   "model": "athens",
+   "group": "set4",
+   "price": 190,
+   "mortgage": 95,
+   "rent": [
+    16,
+    75,
+    220,
+    525,
+    670,
+    820
+   ]
+  },
+  {
+   "id": "card-2",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "istanbul",
+   "type": "property",
+   "name": "Istanbul",
+   "model": "istanbul",
+   "group": "set4",
+   "price": 195,
+   "mortgage": 100,
+   "rent": [
+    16,
+    80,
+    225,
+    540,
+    690,
+    840
+   ]
+  },
+  {
+   "id": "agra",
+   "type": "property",
+   "name": "Agra",
+   "model": "agra",
+   "group": "set4",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    17,
+    85,
+    245,
+    580,
+    745,
+    905
+   ]
+  },
+  {
+   "id": "rest",
+   "type": "rest",
+   "name": "Poolside"
+  },
+  {
+   "id": "amsterdam",
+   "type": "property",
+   "name": "Amsterdam",
+   "model": "amsterdam",
+   "group": "set5",
+   "price": 230,
+   "mortgage": 115,
+   "rent": [
+    20,
+    95,
+    275,
+    655,
+    840,
+    1025
+   ]
+  },
+  {
+   "id": "card-3",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "barcelona",
+   "type": "property",
+   "name": "Barcelona",
+   "model": "barcelona",
+   "group": "set5",
+   "price": 235,
+   "mortgage": 120,
+   "rent": [
+    20,
+    95,
+    280,
+    670,
+    855,
+    1045
+   ]
+  },
+  {
+   "id": "rome",
+   "type": "property",
+   "name": "Rome",
+   "model": "rome",
+   "group": "set5",
+   "price": 250,
+   "mortgage": 125,
+   "rent": [
+    21,
+    105,
+    300,
+    715,
+    910,
+    1110
+   ]
+  },
+  {
+   "id": "pacific-airways",
+   "type": "transit",
+   "name": "Pacific Airways",
+   "model": "plane",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "manila",
+   "type": "property",
+   "name": "Manila",
+   "model": "luneta",
+   "group": "set6",
+   "price": 270,
+   "mortgage": 135,
+   "rent": [
+    24,
+    115,
+    335,
+    795,
+    1015,
+    1235
+   ]
+  },
+  {
+   "id": "rio-de-janeiro",
+   "type": "property",
+   "name": "Rio de Janeiro",
+   "model": "rio",
+   "group": "set6",
+   "price": 275,
+   "mortgage": 140,
+   "rent": [
+    24,
+    115,
+    340,
+    810,
+    1035,
+    1260
+   ]
+  },
+  {
+   "id": "great-dam",
+   "type": "utility",
+   "name": "Great Dam",
+   "model": "dam",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "toronto",
+   "type": "property",
+   "name": "Toronto",
+   "model": "toronto",
+   "group": "set6",
+   "price": 290,
+   "mortgage": 145,
+   "rent": [
+    26,
+    125,
+    360,
+    850,
+    1090,
+    1330
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Lost Passport"
+  },
+  {
+   "id": "sydney",
+   "type": "property",
+   "name": "Sydney",
+   "model": "sydney",
+   "group": "set7",
+   "price": 310,
+   "mortgage": 155,
+   "rent": [
+    28,
+    135,
+    395,
+    940,
+    1200,
+    1465
+   ]
+  },
+  {
+   "id": "dubai",
+   "type": "property",
+   "name": "Dubai",
+   "model": "dubai",
+   "group": "set7",
+   "price": 315,
+   "mortgage": 160,
+   "rent": [
+    29,
+    135,
+    400,
+    955,
+    1220,
+    1485
+   ]
+  },
+  {
+   "id": "card-4",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "tokyo",
+   "type": "property",
+   "name": "Tokyo",
+   "model": "tokyo",
+   "group": "set7",
+   "price": 330,
+   "mortgage": 165,
+   "rent": [
+    30,
+    145,
+    420,
+    1000,
+    1280,
+    1555
+   ]
+  },
+  {
+   "id": "city-hopper-bus",
+   "type": "transit",
+   "name": "City Hopper Bus",
+   "model": "busway",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "souvenir-splurge",
+   "type": "tax",
+   "name": "Souvenir Splurge",
+   "model": "souvenir",
+   "amount": 90
+  },
+  {
+   "id": "paris",
+   "type": "property",
+   "name": "Paris",
+   "model": "paris",
+   "group": "set8",
+   "price": 365,
+   "mortgage": 185,
+   "rent": [
+    34,
+    165,
+    475,
+    1135,
+    1455,
+    1770
+   ]
+  },
+  {
+   "id": "card-5",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "new-york",
+   "type": "property",
+   "name": "New York",
+   "model": "newyork",
+   "group": "set8",
+   "price": 420,
+   "mortgage": 210,
+   "rent": [
+    39,
+    190,
+    550,
+    1305,
+    1675,
+    2040
+   ]
+  }
+ ],
+ "decks": {
+  "postcard": [
+   {
+    "text": "Your lantern-lit dinner is booked. Fly to Paris.",
+    "effect": {
+     "type": "moveTo",
+     "space": "paris"
+    }
+   },
+   {
+    "text": "A friend offers a couch in Manila. Go.",
+    "effect": {
+     "type": "moveTo",
+     "space": "manila"
+    }
+   },
+   {
+    "text": "Sunrise over the pyramids. Go to Cairo.",
+    "effect": {
+     "type": "moveTo",
+     "space": "cairo"
+    }
+   },
+   {
+    "text": "Your connection is boarding. Run to the nearest ride and pay double fare.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "You read the map upside down. Go back 3 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -3
+    }
+   },
+   {
+    "text": "Your travel photo wins a prize. Collect $120.",
+    "effect": {
+     "type": "receive",
+     "amount": 120
+    }
+   },
+   {
+    "text": "Upgraded to first class, and paid for it. Collect $60.",
+    "effect": {
+     "type": "receive",
+     "amount": 60
+    }
+   },
+   {
+    "text": "Hotel minibar. Pay $45.",
+    "effect": {
+     "type": "pay",
+     "amount": 45
+    }
+   },
+   {
+    "text": "You promised everyone fridge magnets. Pay each player $25.",
+    "effect": {
+     "type": "payEach",
+     "amount": 25
+    }
+   },
+   {
+    "text": "Fruit in your bag at the border. Go to customs.",
+    "effect": {
+     "type": "goBrig"
+    }
+   }
+  ],
+  "luggage": [
+   {
+    "text": "Found your boarding pass. Advance to Departures.",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Compensation for a lost suitcase. Collect $180.",
+    "effect": {
+     "type": "receive",
+     "amount": 180
+    }
+   },
+   {
+    "text": "Someone returns your wallet. Collect $50.",
+    "effect": {
+     "type": "receive",
+     "amount": 50
+    }
+   },
+   {
+    "text": "Leftover foreign coins. Collect $20.",
+    "effect": {
+     "type": "receive",
+     "amount": 20
+    }
+   },
+   {
+    "text": "You translated for the whole table. Collect $20 from each player.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 20
+    }
+   },
+   {
+    "text": "Overweight luggage. Pay $55.",
+    "effect": {
+     "type": "pay",
+     "amount": 55
+    }
+   },
+   {
+    "text": "Replacement toothbrush, airport price. Pay $15.",
+    "effect": {
+     "type": "pay",
+     "amount": 15
+    }
+   },
+   {
+    "text": "Guest reviews mention the plumbing. Pay $30 per house and $115 per landmark.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 30,
+     "landmark": 115
+    }
+   },
+   {
+    "text": "The officer has the same surname. Leave customs free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "Your old backpack is now vintage. Collect $80.",
+    "effect": {
+     "type": "receive",
+     "amount": 80
+    }
+   }
+  ]
+ },
+ "news": [
+  {
+   "title": "School holidays",
+   "text": "Every ride charges double.",
+   "effect": {
+    "types": [
+     "transit"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Heritage week",
+   "text": "Athens, Istanbul and Agra charge double.",
+   "effect": {
+    "models": [
+     "athens",
+     "istanbul",
+     "agra"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Fashion week",
+   "text": "Paris and New York charge double.",
+   "effect": {
+    "models": [
+     "paris",
+     "newyork"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Storm at sea",
+   "text": "Bay city rents are halved.",
+   "effect": {
+    "models": [
+     "luneta",
+     "rio",
+     "toronto"
+    ],
+    "rent": 0.5
+   },
+   "sky": "rain"
+  },
+  {
+   "title": "Strong currency",
+   "text": "Departures pays half as much again.",
+   "effect": {
+    "pass": 1.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Grid failure",
+   "text": "Utilities earn nothing.",
+   "effect": {
+    "types": [
+     "utility"
+    ],
+    "rent": 0
+   },
+   "sky": "dark"
+  },
+  {
+   "title": "Sandstorm",
+   "text": "Cairo, Marrakech and Dubai earn half.",
+   "effect": {
+    "models": [
+     "cairo",
+     "marrakech",
+     "dubai"
+    ],
+    "rent": 0.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Building boom",
+   "text": "Buildings cost half this round.",
+   "effect": {
+    "build": 0.5
+   },
+   "sky": ""
+  }
+ ]
+}

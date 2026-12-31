@@ -1,7 +1,8 @@
 // Builds a player's 3D head and body from a scanned or made-up face. Used by the big screen and the phone preview.
 import * as THREE from 'three';
+import { surface as textured } from './surface.js';
 import { loops, unpack } from './facemath.js';
-const P = Math.PI, V = (...a) => new THREE.Vector3(...a), std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .74, ...o });
+const P = Math.PI, V = (...a) => new THREE.Vector3(...a), std = (color, o = {}) => textured(new THREE.MeshStandardMaterial({ color, roughness: .74, ...o }), o.transparent || o.metalness || o.bumpMap ? '' : (o.roughness ?? .74) >= .7 ? 'cloth' : Math.abs(o.roughness - .61) < .02 ? 'skin' : 'toy');
 const add = (g, geo, m, p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1]) => { const x = new THREE.Mesh(geo, m); x.position.set(...p); x.rotation.set(...r); Array.isArray(s) ? x.scale.set(...s) : x.scale.setScalar(s); x.castShadow = x.receiveShadow = true; g.add(x); return x; };
 const paint = (w, h, f, wrap) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
@@ -28,7 +29,7 @@ const HAIR = new Map();
 function hairMat(color) {
   if (HAIR.has(color)) return HAIR.get(color);
   const map = paint(512, 64, (g, w, h) => { g.fillStyle = color; g.fillRect(0, 0, w, h); for (let k = 0; k < 420; k++) { g.strokeStyle = k % 3 ? mix(color, '#000000', .55) : mix(color, '#ffe9cf', .22); g.globalAlpha = .16 + (k * 7 % 10) / 28; g.lineWidth = .7 + k % 3 * .6; const x = (k * 197) % w; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 3, h * .3, x - 3, h * .7, x + 1, h); g.stroke(); } }, true); map.repeat.set(2, 1);
-  const m = std('#ffffff', { map, bumpMap: map, bumpScale: 1.4, roughness: .52, side: THREE.DoubleSide }); HAIR.set(color, m); return m;
+  const m = std('#ffffff', { map, bumpMap: map, bumpScale: 1.4, roughness: .6, envMapIntensity: .4, side: THREE.DoubleSide }); HAIR.set(color, m); return m;
 }
 const CY = .05, noise = (a, j) => Math.sin(a * 13 + j * .35) * .55 + Math.sin(a * 29 - j * .22) * .45;
 /** Rows sweeping from the rim of the face round the back of the head. grow(angle) pushes a column outwards. */
@@ -42,7 +43,7 @@ export function makeHead(face) {
   const pos = Float32Array.from(p, v => v / 20000), tex = Float32Array.from(uv, (v, k) => (k % 2 ? 1 - v / 65535 : v / 65535)), at = k => V(pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]);
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(tex, 2)); geo.setIndex(idx); geo.computeVertexNormals();
   let ok; g.userData.ready = new Promise(r => { ok = r; }); const map = new THREE.TextureLoader().load(face.tex, ok, undefined, ok); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  add(g, geo, new THREE.MeshStandardMaterial({ map, roughness: .58 }));
+  add(g, geo, textured(new THREE.MeshStandardMaterial({ map, roughness: .58 }), 'skin'));
   const ids = loops(idx)[0], rim = ids.map(at), w = Math.max(...rim.map(q => Math.abs(q.x))), S = std(skin, { roughness: .6 }), H = hairMat(hairColor);
   const surface = (x, y) => { let best = 9, z = 0; for (let k = 0; k < n; k++) { const d = (pos[k * 3] - x) ** 2 + (pos[k * 3 + 1] - y) ** 2; if (d < best) { best = d; z = pos[k * 3 + 2]; } } return z; };
   // skull, joined to the face with shared shading so that no seam shows
@@ -92,7 +93,7 @@ export function makeHead(face) {
 // ---------- clothes, painted flat and wrapped round the torso; the middle of the picture is the front
 const FONT = '"Alfa Slab One", Impact, sans-serif';
 const CLOTH = {
-  jersey: c => (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); for (const x of [w * .25, w * .75]) { g.fillStyle = '#fff8e6'; g.fillRect(x - 24, 0, 48, h); g.fillStyle = '#fcd116'; g.fillRect(x - 24, 0, 8, h); g.fillRect(x + 16, 0, 8, h); } g.textAlign = 'center'; for (const x of [w * .5, 0, w]) { g.fillStyle = '#fff8e6'; g.strokeStyle = '#2b2118'; g.lineWidth = 7; g.lineJoin = 'round'; g.font = `34px ${FONT}`; g.fillText('BIYAHE', x, h * .4); g.font = `100px ${FONT}`; g.strokeText('63', x, h * .78); g.fillText('63', x, h * .78); } },
+  jersey: c => (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); for (const x of [w * .25, w * .75]) { g.fillStyle = '#fff8e6'; g.fillRect(x - 24, 0, 48, h); g.fillStyle = '#fcd116'; g.fillRect(x - 24, 0, 8, h); g.fillRect(x + 16, 0, 8, h); } g.textAlign = 'center'; for (const x of [w * .5, 0, w]) { g.fillStyle = '#fff8e6'; g.strokeStyle = '#2b2118'; g.lineWidth = 7; g.lineJoin = 'round'; g.font = '800 37px Barlow, sans-serif'; g.fillText('BIYAHE', x, h * .4); g.font = `100px ${FONT}`; g.strokeText('63', x, h * .78); g.fillText('63', x, h * .78); } },
   barong: () => (g, w, h) => { g.fillStyle = '#f6ecd2'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(160,130,70,.13)'; g.lineWidth = 1; for (let x = 0; x < w; x += 4) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } g.fillStyle = 'rgba(255,250,235,.9)'; g.fillRect(w * .5 - 15, 0, 30, h); g.strokeStyle = '#c3a15a'; g.fillStyle = '#c3a15a'; for (const x of [-46, 46]) for (let y = 34; y < h; y += 34) { const X = w * .5 + x; g.lineWidth = 2.4; g.beginPath(); g.moveTo(X, y - 14); g.lineTo(X + 12, y); g.lineTo(X, y + 14); g.lineTo(X - 12, y); g.closePath(); g.stroke(); g.beginPath(); g.arc(X, y, 3.4, 0, 7); g.fill(); g.lineWidth = 1.6; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(X + s * 18, y, 5, 10, s * .6, 0, 7); g.stroke(); } } g.fillStyle = '#a98645'; for (let y = 24; y < h; y += 42) { g.beginPath(); g.arc(w * .5, y, 4.4, 0, 7); g.fill(); } },
   hoodie: c => (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.1)'; for (let x = 0; x < w; x += 6) g.fillRect(x, 0, 1.5, h); g.fillStyle = mix(c, '#000000', .25); g.fillRect(0, h - 26, w, 26); g.beginPath(); g.moveTo(w * .5 - 66, h - 34); g.lineTo(w * .5 - 48, h - 92); g.lineTo(w * .5 + 48, h - 92); g.lineTo(w * .5 + 66, h - 34); g.fill(); g.fillStyle = '#fcd116'; g.beginPath(); for (let k = 0; k < 16; k++) { const a = k * P / 8, r = k % 2 ? 14 : 30; g.lineTo(w * .5 + Math.sin(a) * r, h * .42 - Math.cos(a) * r); } g.fill(); },
   terno: c => (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); for (let k = 0; k < 46; k++) { const x = (k * 83) % w, y = (k * 57) % h, r = 7 + k % 3 * 3; g.fillStyle = k % 2 ? '#fff3d6' : mix(c, '#ffffff', .45); for (let j = 0; j < 5; j++) { const a = j * P * .4 + k; g.beginPath(); g.ellipse(x + Math.cos(a) * r * .7, y + Math.sin(a) * r * .7, r * .55, r * .38, a, 0, 7); g.fill(); } g.fillStyle = '#fcd116'; g.beginPath(); g.arc(x, y, r * .28, 0, 7); g.fill(); } },

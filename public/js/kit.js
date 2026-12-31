@@ -1,5 +1,6 @@
 // Shared helpers: tweening on a game clock, board geometry, mesh shorthands.
 import * as THREE from 'three';
+import { kindHint, kindOf, shade, softBox, surface } from './surface.js';
 
 export const ease = {
   io: t => (t < .5 ? 4 * t ** 3 : 1 - ((-2 * t + 2) ** 3) / 2),
@@ -33,8 +34,8 @@ export const at = (side, a, y, o) => new THREE.Vector3(a, y, o).applyAxisAngle(T
 
 const mats = new Map();
 export function mat(color, o = {}) {
-  const k = color + JSON.stringify(o);
-  if (!mats.has(k)) mats.set(k, new THREE.MeshStandardMaterial({ color, roughness: .62, ...o }));
+  const k = color + kindHint() + (o.map ? o.map.uuid + o.roughness : JSON.stringify(o));
+  if (!mats.has(k)) { const { kind, ...rest } = o; mats.set(k, surface(new THREE.MeshStandardMaterial({ color, roughness: .66, ...rest }), kind || (o.map ? 'card' : o.transparent || o.emissive || o.metalness ? '' : kindOf(color)))); }
   return mats.get(k);
 }
 export function mesh(geo, material, p = [0, 0, 0], r = [0, 0, 0], s = 1) {
@@ -44,7 +45,7 @@ export function mesh(geo, material, p = [0, 0, 0], r = [0, 0, 0], s = 1) {
   m.castShadow = m.receiveShadow = true;
   return m;
 }
-export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+export const box = softBox;
 export const cyl = (a, b, h, n = 20) => new THREE.CylinderGeometry(a, b, h, n);
 export const ball = (r, n = 20) => new THREE.SphereGeometry(r, n, Math.ceil(n * .7));
 export const group = (...kids) => { const g = new THREE.Group(); g.add(...kids); return g; };
@@ -65,9 +66,11 @@ export function bake(root) {
     g.applyMatrix4(inv.clone().multiply(o.matrixWorld)); if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(g);
   });
   const out = new THREE.Group(); out.position.copy(root.position); out.quaternion.copy(root.quaternion); out.scale.copy(root.scale);
-  for (const [m, list] of by) {
+  const sets = [...by], occ = shade(sets.filter(([m]) => !m.transparent).flatMap(([, l]) => l.map(g => ({ array: g.attributes.position.array, normal: g.attributes.normal.array })))); let turn = 0;
+  for (const [m, list] of sets) {
     const n = list.reduce((t, g) => t + g.attributes.position.count, 0), geo = new THREE.BufferGeometry();
     for (const k of ['position', 'normal']) { const a = new Float32Array(n * 3); let at = 0; for (const g of list) { a.set(g.attributes[k].array, at); at += g.attributes[k].array.length; } geo.setAttribute(k, new THREE.BufferAttribute(a, 3)); }
+    if (!m.transparent) { const a = new Float32Array(n); let at = 0; for (let k = 0; k < list.length; k++) { const o = occ[turn++]; a.set(o, at); at += o.length; } geo.setAttribute('occ', new THREE.BufferAttribute(a, 1)); }
     list.forEach(g => g.dispose()); const q = new THREE.Mesh(geo, m); q.castShadow = q.receiveShadow = !m.transparent; out.add(q);
   }
   return out;

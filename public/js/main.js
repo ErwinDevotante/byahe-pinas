@@ -7,9 +7,10 @@ import { botNext } from './bots.js';
 import { CAST, castFace } from './cast.js';
 import { faceProblem } from './facemath.js';
 import { makeRider } from './head.js';
+import { detail, skyLight } from './surface.js';
 import { makePoles } from './modern.js';
 import { alongOf, at, clock, cyl, ease, group, mat, mesh, sideOf, tick, tween, wait, yaw } from './kit.js';
-import { PIECES, PIECES_PINAS, makePiece, mount as seatRider, pose } from './pieces.js';
+import { SETS, makePiece, mount as seatRider, pose } from './pieces.js';
 import { fromByahe, isByahe } from './byahe.js';
 import { connect, store } from './net.js';
 import qrcode from './vendor/qrcode.js';
@@ -23,21 +24,25 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COLORS = ['#f0674e', '#f6bf26', '#4f93ea', '#a67be0', '#6fbf4b', '#f58cb4'];
-const LABEL = { tugboat: 'Tugboat', lantern: 'Lantern', fox: 'Fox', teapot: 'Teapot', kite: 'Kite', cactus: 'Cactus', jeepney: 'Jeepney', tricycle: 'Tricycle', bangka: 'Bangka', salakot: 'Salakot', mango: 'Mango', parol: 'Parol', ejeep: 'E-jeepney', habal: 'Habal-habal', kalabaw: 'Kalabaw', tarsier: 'Tarsier', halohalo: 'Halo-halo', agila: 'Agila' };
+const LABEL = { tugboat: 'Tugboat', lantern: 'Lantern', fox: 'Fox', teapot: 'Teapot', kite: 'Kite', cactus: 'Cactus', jeepney: 'Jeepney', tricycle: 'Tricycle', bangka: 'Bangka', salakot: 'Salakot', mango: 'Mango', parol: 'Parol', ejeep: 'E-jeepney', habal: 'Habal-habal', kalabaw: 'Kalabaw', tarsier: 'Tarsier', halohalo: 'Halo-halo', agila: 'Agila', airplane: 'Plane', balloon: 'Balloon', suitcase: 'Suitcase', camera: 'Camera', globe: 'Globe', taxicab: 'Taxi', rocketship: 'Rocket', ufo: 'UFO', rover: 'Rover', satellite: 'Satellite', robot: 'Robot', comet: 'Comet' };
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .98;
 setAnisotropy(Math.min(8, renderer.capabilities.getMaxAnisotropy()));
 const camera = new THREE.PerspectiveCamera(38, 1, .1, 600);
 const director = makeDirector(camera, renderer.domElement, reduced);
 
-let scene, world, board, state, pieces = [], dice = [], held = null, busy = false, auto = false, inspecting = null, thumbs = {}, net = null, lobby = null, myBoard = null, queue = [], pumping = false, hammerAt = 0, faces = {}, avatars = {}, bubbles = [], race = null, statue = null, cast = [], bots = [], driving = false, pace = 1, turnEnds = 0, ratio = Math.min(devicePixelRatio, 1.75);
+let graphics = store.get('dr-graphics') || 'auto'; const softGpu = (() => { const g = renderer.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|software/i.test(x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''); })();
+const setGraphics = v => { graphics = v; store.set('dr-graphics', v === 'auto' ? null : v); detail.value = v === 'light' || (v === 'auto' && softGpu) ? 0 : 1; }; setGraphics(graphics);
+let air = null, studio = null; const studioLight = () => (studio ||= skyLight(renderer, { top: '#a9c8e8', low: '#ffffff', sun: '#fff3dc', ground: '#b9a98c' }));
+let scene, world, board, state, pieces = [], dice = [], held = null, busy = false, auto = false, inspecting = null, thumbs = {}, net = null, lobby = null, myBoard = null, queue = [], pumping = false, hammerAt = 0, faces = {}, avatars = {}, bubbles = [], race = null, statue = null, cast = [], bots = [], driving = false, game = 0, pace = 1, turnEnds = 0, ratio = Math.min(devicePixelRatio, 1.75);
 
 // ---------- scene
 function mount(b) {
+  scene?.traverse(o => { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); for (const m of [o.material].flat()) m?.map?.dispose(); }); // free the last level
   board = b; const pin = b.theme === 'pinas'; document.body.dataset.theme = b.theme || ''; setPaintTheme(pin); scene = new THREE.Scene(); scene.add(camera); pieces = []; held = null; race = statue = null; bubbles = [];
-  world = makeWorld(scene, board);
+  world = makeWorld(scene, board); air?.dispose(); scene.environment = air = skyLight(renderer, world.air);
   dice = [makeDie('#f7fbf8', '#12363f'), makeDie('#e8472c', '#f7fbf8')];
   dice.forEach((d, k) => { d.position.set(k ? 1 : -1, DECK_Y + .5, .3 * k); d.rotation.y = k + .4; scene.add(d); });
 }
@@ -48,7 +53,7 @@ function resize() {
 function view() { // keep the island clear of the setup panel
   const panel = !$('setup').hidden || !$('lobby').hidden, side = panel && innerWidth > 760, low = panel && innerWidth <= 760;
   if (!$('recap').hidden && innerWidth > 900) camera.setViewOffset(innerWidth, innerHeight, 230, 0, innerWidth, innerHeight); // winner on the left, table on the right
-  else if (side) camera.setViewOffset(innerWidth, innerHeight, -215, 0, innerWidth, innerHeight);
+  else if (side) camera.setViewOffset(innerWidth, innerHeight, -205, $('setup').hidden ? 0 : 70, innerWidth, innerHeight);
   else if (low) camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .3, innerWidth, innerHeight);
   else camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .085, innerWidth, innerHeight); // room for the control bar
 }
@@ -59,7 +64,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const raw = (now - last) / 1000, dt = Math.min(.1, raw); last = now;
   tick(dt); world.tick(dt); director.tick(dt); lively(dt); poseHeld(); renderer.render(scene, camera);
-  if (raw < .5) { slow += raw; if (++seen === 90) { if (slow / seen > .034 && ratio > .7) { ratio *= .8; resize(); } slow = seen = 0; } } // steady the frame rate on weak TVs
+  if (raw < 2) { slow += raw; if (++seen === 90 || slow > 6) { if (slow / seen > .034) { if (ratio > .7) { ratio *= .8; resize(); } else if (detail.value && graphics === 'auto') detail.value = 0; } slow = seen = 0; } } // steady the frame rate on weak TVs
 }
 
 // ---------- faces: riders turn to the camera like bobbleheads
@@ -83,7 +88,7 @@ async function dressPlayers() { // put every scanned face on its piece and in th
   if (shown.length) drawPlayers();
 }
 async function snap(f, color) {
-  const r = makeRider(f, color), s = new THREE.Scene(), c = new THREE.PerspectiveCamera(21, 1.15, .1, 20), L = new THREE.DirectionalLight('#fff', 2.6); await r.userData.ready; L.position.set(-2, 4, 5); r.rotation.y = .25; s.add(r, L, new THREE.HemisphereLight('#fff', '#c9b9a5', 2)); c.position.set(0, 1.35, 4.2); c.lookAt(0, 1.22, 0);
+  const r = makeRider(f, color), s = new THREE.Scene(), c = new THREE.PerspectiveCamera(21, 1.15, .1, 20), L = new THREE.DirectionalLight('#fff', 2.6); await r.userData.ready; L.position.set(-2, 4, 5); r.rotation.y = .25; s.add(r, L, new THREE.HemisphereLight('#fff', '#c9b9a5', 1.2)); s.environment = studioLight(); s.environmentIntensity = .6; c.position.set(0, 1.35, 4.2); c.lookAt(0, 1.22, 0);
   renderer.setPixelRatio(1); renderer.setSize(230, 200, false); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(s, c); const cv = el('canvas', { width: 230, height: 200 }); cv.getContext('2d').drawImage(renderer.domElement, 0, 0); resize(); return cv.toDataURL();
 }
 const picture = p => (scanOf(p.id) && avatars[lobby.seats[p.id].id]?.src) || thumbs[p.piece];
@@ -91,10 +96,10 @@ const picture = p => (scanOf(p.id) && avatars[lobby.seats[p.id].id]?.src) || thu
 /** Small portraits of the real models for the player list. */
 function portraits() {
   const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(17, 1.15, .1, 20), L = new THREE.DirectionalLight('#fff', 3); L.position.set(3, 5, 4);
-  s.add(L, new THREE.HemisphereLight('#fff', '#b9c9c4', 1.9)); c.position.set(2.7, 1.9, 3.5); c.lookAt(0, .66, 0);
+  s.add(L, new THREE.HemisphereLight('#fff', '#b9c9c4', 1.1)); s.environment = studioLight(); s.environmentIntensity = .7; c.position.set(2.7, 1.9, 3.5); c.lookAt(0, .66, 0);
   renderer.setPixelRatio(1); renderer.setSize(230, 200, false); renderer.setClearColor(0, 0);
   const cv = el('canvas', { width: 230, height: 200 }), g = cv.getContext('2d');
-  [...PIECES, ...PIECES_PINAS].forEach((k, i) => {
+  [...new Set(Object.values(SETS).flat())].forEach((k, i) => {
     const p = makePiece(k, COLORS[i % 6]); p.rotation.y = -.35; if (['kite', 'parol', 'bangka', 'habal', 'tarsier', 'agila', 'halohalo'].includes(k)) p.scale.setScalar(.84); s.add(p);
     renderer.render(s, c);
     g.clearRect(0, 0, 230, 200); g.drawImage(renderer.domElement, 0, 0); thumbs[k] = cv.toDataURL(); s.remove(p);
@@ -203,7 +208,7 @@ const PLAY = {
   async norent(e) { const w = CARDS[flavour(board)]; say({ storm: `${w.storm[0]}: no rent today`, blackout: `${w.blackout[0]} at ${board.spaces[e.i].name}: no rent`, news: `${newsOf(state, board)?.title || 'Today'}: no rent here`, free: `${w.free[0]}! ${nm(e.p)} stays for free` }[e.why]); sfx.coin(); await wait(1.7); },
   async doubled(e) { say(`${CARDS[flavour(board)].collect[0]}! ${nm(e.p)} collects double`); sfx.set(); await wait(1.2); },
   async news(e) { const n = newsOf({ news: e.n }, board); drawNews(n); await world.setSky(n?.sky || ''); if (n) { sfx.set(); say(`${n.title}. ${n.text}`); await wait(2.8); } },
-  async play(e) { const c = CARDS[flavour(board)][e.card]; hold(cardTexture(`${nm(e.p)} plays`, `${c[0]}! ${c[1]}`, 'chance'), 4.1, 2.67, pieces[e.p].position); say(`${nm(e.p)} plays ${c[0]}${e.card === 'blackout' ? ` on ${board.spaces[e.i].name}` : ''}`); if (e.card === 'storm') world.setSky('rain'); await wait(2.6); drop(); },
+  async play(e) { const c = CARDS[flavour(board)][e.card]; hold(cardTexture(`${nm(e.p)} plays`, `${c[0]}! ${c[1]}`, board.theme === 'space' ? 'signal' : board.theme === 'world' ? 'postcard' : 'chance'), 4.1, 2.67, pieces[e.p].position); say(`${nm(e.p)} plays ${c[0]}${e.card === 'blackout' ? ` on ${board.spaces[e.i].name}` : ''}`); if (e.card === 'storm') world.setSky('rain'); await wait(2.6); drop(); },
   async swap(e) { say(`${nm(e.a)} and ${nm(e.b)} swap places`); const A = shown[e.a].pos, B = shown[e.b].pos; await Promise.all([fly(e.a, B), fly(e.b, A)]); shown[e.a].pos = B; shown[e.b].pos = A; await settle(A); await wait(.4); },
   async goal(e) { say(`${nm(e.p)} reaches a secret goal: ${GOALS[e.goal].text.toLowerCase()}`); director.space(pieces[e.p].position.clone(), sideOf(shown[e.p].pos)); sfx.set(); burst(pieces[e.p].position.clone(), '#f8c630'); await wait(1.9); },
   async mini(e) {
@@ -260,9 +265,9 @@ async function send(action) {
   if (net) { const s = lobby.seats[action.p ?? state.turn]; if (!busy && s && !s.on) net.send({ t: 'act', seat: s.id, action }); return; }
   if (busy) return; let r;
   try { r = act(state, board, action); } catch (err) { say(err.message); return; }
-  busy = true; inspecting = null; drop(); state = r.state; if (state.phase === 'over') store.set('dr-solo', null); drawActs();
-  try { for (const e of r.events) await PLAY[e.type]?.(e); } catch (err) { console.error(err); }
-  if (!state) return; sync(); busy = false; clock.pace = pace;
+  const mine = game; busy = true; inspecting = null; drop(); state = r.state; if (state.phase === 'over') store.set('dr-solo', null); drawActs();
+  try { for (const e of r.events) { await PLAY[e.type]?.(e); if (mine !== game) return; } } catch (err) { if (mine !== game) return; console.error(err); }
+  sync(); busy = false; clock.pace = pace;
   if (state.phase !== 'over' && state.phase !== 'buy' && state.turn === shown.find(p => p.now)?.id && ['roll', 'buy', 'pass'].includes(action.type) && state.phase === 'roll') director.board(sideOf(state.players[state.turn].pos));
   drawActs(); keep(); drive();
 }
@@ -289,8 +294,15 @@ const p40 = i => isDeed(board.spaces[i]);
 
 // ---------- on-screen controls (the phones take these over in stage 2)
 function drawPlayers() {
-  $('players').replaceChildren(...shown.map(p => { const li = el('li', { className: (p.now ? 'now ' : '') + (p.out ? 'out' : '') }, el('img', { src: picture(p), alt: '' }), el('b', { textContent: p.name + (net && lobby?.seats[p.id] && !lobby.seats[p.id].on && !lobby.seats[p.id].auto ? ' (offline)' : net && (lobby?.seats[p.id]?.bot || lobby?.seats[p.id]?.auto) || !net && bots.includes(p.id) ? ' (computer)' : '') })); li.style.setProperty('--c', p.color);
-    const o = el('output', { textContent: p.out ? 'Bankrupt' : cash(p.cash) }); if (p.delta && !p.out) o.append(el('i', { textContent: (p.delta > 0 ? '+' : '−') + Math.abs(p.delta).toLocaleString('en') })); li.append(o); return li; }));
+  const L = $('players'), cur = board.currency.symbol; while (L.children.length > shown.length) L.lastChild.remove();
+  shown.forEach((p, k) => {
+    let li = L.children[k]; if (!li) L.append(li = el('li', {}, el('img', { alt: '' }), el('b'), el('output')));
+    const [img, b, out] = li.children, seat = net && lobby?.seats[p.id], src = picture(p), kind = p.out ? 'out' : p.now ? 'now' : ''; if (img.src !== src) img.src = src; if (li.className !== kind) li.className = kind; li.style.setProperty('--c', p.color);
+    b.textContent = p.name + (seat ? (seat.bot || seat.auto ? ' (computer)' : seat.on ? '' : ' (offline)') : !net && bots.includes(p.id) ? ' (computer)' : '');
+    const money = p.out ? 'Bankrupt' : cash(p.cash); if (out.textContent !== money) out.textContent = money;
+    const chip = li.children[3], text = p.delta && !p.out ? (p.delta > 0 ? '+' : '−') + cur + Math.abs(p.delta).toLocaleString('en') : ''; if ((chip?.textContent || '') !== text) { chip?.remove(); if (text) li.append(el('i', { textContent: text, className: p.delta < 0 ? 'less' : '' })); }
+  });
+  $('roundNo').textContent = state.options.rounds ? `Round ${state.round} of ${state.options.rounds}` : `Round ${state.round}`;
 }
 function drawNews(n) { $('news').hidden = !n; if (n) { $('news').firstChild.textContent = n.title; $('news').lastChild.textContent = n.text; } }
 function clearRace() { if (!race) return; race.poles.removeFromParent(); race.who.forEach(w => w?.h.removeFromParent()); race = null; dice.forEach(d => { d.visible = true; }); }
@@ -352,16 +364,16 @@ async function lobbyFaces(id) { const s = lobby?.seats.find(x => x.id === id), f
 async function pump() {
   if (pumping) return; pumping = true;
   while (queue.length) {
-    const m = queue.shift(), quick = m.events.every(e => ['bid', 'drop', 'auction'].includes(e.type)); if (!state) continue;
+    const m = queue.shift(), mine = game, quick = m.events.every(e => ['bid', 'drop', 'auction'].includes(e.type)); if (!state) continue;
     if (!quick) { busy = true; drop(); inspecting = null; } state = m.state; hammerAt = Date.now() + m.auctionLeft; drawActs();
-    try { for (const e of m.events) await PLAY[e.type]?.(e); } catch (err) { console.error(err); }
-    if (!state) break; sync(); if (!quick) { busy = false; clock.pace = pace; net?.send({ t: 'done', seq: m.seq }); if (state.phase === 'roll') director.board(sideOf(state.players[state.turn].pos)); }
+    try { for (const e of m.events) { await PLAY[e.type]?.(e); if (mine !== game) break; } } catch (err) { if (mine === game) console.error(err); }
+    if (mine !== game) continue; if (!state) break; sync(); if (!quick) { busy = false; clock.pace = pace; net?.send({ t: 'done', seq: m.seq }); if (state.phase === 'roll') director.board(sideOf(state.players[state.turn].pos)); }
   }
   pumping = false; if (state) drawActs();
 }
 function onRoom(m) {
   if (m.lobby) lobby = m.lobby;
-  if (m.t === 'welcome') { queue = []; if (m.board && JSON.stringify(m.board) !== JSON.stringify(board)) mount(m.board); hammerAt = Date.now() + m.auctionLeft; if (m.state) { begin(m.state); if (m.state.auction) showDeed(m.state.auction.i); } else openLobby(); }
+  if (m.t === 'welcome') { queue = []; if (m.board && JSON.stringify(m.board) !== JSON.stringify(board)) mount(m.board); accentFor(m.board); hammerAt = Date.now() + m.auctionLeft; if (m.state) { begin(m.state); if (m.state.auction) showDeed(m.state.auction.i); } else openLobby(); }
   if (m.t === 'started') begin(m.state);
   if (m.t === 'play') { queue.push(m); pump(); }
   if ('turnLeft' in m) turnEnds = m.turnLeft ? Date.now() + m.turnLeft : 0;
@@ -407,23 +419,40 @@ $('view').addEventListener('pointerup', e => {
   ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
   const h = ray.intersectObjects(world.pick, false)[0]; if (h && p40(h.object.userData.space)) inspect(h.object.userData.space);
 });
-$('cam').onclick = () => { const m = { cinematic: 'board', board: 'free', free: 'cinematic' }[director.mode]; director.setMode(m); $('cam').textContent = 'Camera: ' + { cinematic: 'cinematic', board: 'whole board', free: 'drag to look' }[m]; };
+$('cam').onclick = () => { const m = { cinematic: 'board', board: 'free', free: 'cinematic' }[director.mode]; director.setMode(m); $('cam').lastChild.textContent = { cinematic: 'Cinematic', board: 'Whole board', free: 'Drag to look' }[m]; };
 $('full').hidden = !document.fullscreenEnabled; $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
-document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+document.addEventListener('fullscreenchange', () => { $('full').title = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
 addEventListener('keydown', e => { if (e.key === 's' && !e.target.matches?.('input, select')) skip(); });
 async function stayAwake() { try { if (!document.hidden && !$('setup').offsetParent) await navigator.wakeLock?.request('screen'); } catch { /* not allowed */ } }
 document.addEventListener('visibilitychange', stayAwake);
-$('pace').onclick = () => { clock.pace = pace = pace === 1 ? 2.2 : 1; $('pace').textContent = 'Speed: ' + (pace === 1 ? 'normal' : 'quick'); };
-$('snd').onclick = e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Sound on' : 'Sound off'; setSound(on); };
+$('pace').onclick = () => { clock.pace = pace = pace === 1 ? 2.2 : 1; $('pace').lastChild.textContent = pace === 1 ? 'Normal' : 'Quick'; };
+$('snd').onclick = () => { const on = $('snd').getAttribute('aria-pressed') !== 'true'; $('snd').setAttribute('aria-pressed', on); setSound(on); };
+for (const b of $('tools').querySelectorAll('button')) b.setAttribute('aria-label', b.title);
+$('quit').onclick = () => { if (state?.phase === 'over') return net ? leave() : openSetup(); $('leavingText').textContent = net ? 'The room stays open for a day. You can come back to it from the level screen.' : 'Your game is saved on this device. You can continue it from the level screen.'; $('leaving').returnValue = ''; $('leaving').showModal(); };
+$('leaving').onclose = () => { if ($('leaving').returnValue !== 'yes') return; auto = false; if (!net) return openSetup(); const room = net.room; leave(); store.set('dr-room', room); $('resume').hidden = false; $('resume').textContent = `Return to room ${room.code}`; };
 
 // ---------- setup
-const roster = set => set.map((piece, i) => ({ piece, color: COLORS[i % 6], name: LABEL[piece], on: i < 4, bot: i > 0 })), ROSTERS = { '': roster(PIECES), pinas: roster(PIECES_PINAS) };
+const roster = set => set.map((piece, i) => ({ piece, color: COLORS[i % 6], name: LABEL[piece], on: i < 4, bot: i > 0 })), ROSTERS = Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, roster(v)]));
 let seats = ROSTERS[''];
-const mapId = () => document.querySelector('[name=map]:checked').value, options = () => ({ pot: $('r-pot').checked, doubleStart: $('r-double').checked, auction: $('r-auction').checked, extras: $('r-extra').checked, timer: +$('r-timer').value, rounds: +$('r-rounds').value });
+let LEVELS = [], level = 'biyahe-pinas', picking = 0; const mapId = () => level, options = () => ({ pot: $('r-pot').checked, doubleStart: $('r-double').checked, auction: $('r-auction').checked, extras: $('r-extra').checked, timer: +$('r-timer').value, rounds: +$('r-rounds').value });
 const loaded = {}, getBoard = async id => (id === 'own' ? myBoard : (loaded[id] ||= await (await fetch(`boards/${id}.json`)).json()));
-async function chooseMap() { const b = await getBoard(mapId()); mount(b); setupFor(b); }
-function setupFor(b) { seats = ROSTERS[b.theme || '']; $('extraText').textContent = b.theme === 'pinas' ? 'Diskarte mode: cards, balita, secret goals, 5-6 loans and palosebo' : 'Extra rules: cards, news, secret goals, loans and races'; $('potText').textContent = `Dues and fines collect at ${b.spaces[20].name}`; $('doubleText').textContent = `Double pay for landing exactly on ${b.spaces[0].name}`; drawRoster(); }
-$('maps').onchange = chooseMap;
+const pause = ms => new Promise(r => setTimeout(r, ms));
+function drawLevels() {
+  const pick = el('input', { type: 'file', accept: '.json,application/json', ariaLabel: 'Load your own board file' }); pick.onchange = readBoard;
+  $('levels').replaceChildren(...[...LEVELS, ...(myBoard ? [{ id: 'own', name: myBoard.name, accent: '#d9d3e6' }] : [])].map(l => { const b = el('button', { className: 'level', ariaPressed: String(l.id === level), onclick: () => choose(l.id) }, l.id === 'own' ? el('span', { className: 'file', textContent: 'Yours' }) : el('img', { src: `img/levels/${l.id}.jpg`, alt: '', loading: 'lazy' }), el('b', { textContent: l.name })); b.dataset.id = l.id; b.style.setProperty('--k', l.accent); return b; }), (() => { const l = el('label', { className: 'level load' }, el('span', { className: 'file' }), el('b', { textContent: 'Load a board' }), pick); l.firstChild.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'; l.style.background = '#fff'; return l; })());
+}
+async function choose(id) { // fade out, build the level, fade in; only the last tap counts
+  if (id === level && board) return; const mine = ++picking; level = id; store.set('dr-level', id === 'own' ? null : id); for (const b of $('levels').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.id === id); $('levels').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+  document.body.classList.add('swap'); try { const [b] = await Promise.all([getBoard(id), pause(reduced ? 0 : 260)]); if (mine !== picking || $('setup').hidden) return; setupFor(b); await pause(20); if (mine !== picking) return; mount(b); $('problem').textContent = ''; } catch { if (mine === picking) $('problem').textContent = 'That level did not load. Check the connection and try again.'; } finally { if (mine === picking) document.body.classList.remove('swap'); }
+}
+addEventListener('keydown', e => { if ($('setup').hidden || document.querySelector('dialog[open]') || !['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.matches('input, select')) return; e.preventDefault(); const L = [...LEVELS.map(l => l.id), ...(myBoard ? ['own'] : [])], i = L.indexOf(level); choose(L[(i + (e.key === 'ArrowRight' ? 1 : L.length - 1)) % L.length]); });
+const accentFor = b => { const l = LEVELS.find(x => x.name === b.name || (x.id === 'biyahe-pinas' && b.name === 'Biyahe Pinas')) || {}; document.documentElement.style.setProperty('--accent', l.accent || { pinas: '#f6bf26', world: '#62a4f0', space: '#a59cf5' }[b.theme] || '#66cbbd'); return l; };
+function setupFor(b) {
+  const l = accentFor(b), $m = n => b.currency.symbol + n.toLocaleString('en'); seats = ROSTERS[b.theme || '']; $('levelName').textContent = l.name || b.name; $('levelBlurb').textContent = l.blurb || 'Your own board'; $('facts').replaceChildren(...[['You start with', b.currency.startingCash], [`Each ${b.spaces[0].name}`, b.currency.passStart]].map(([t, n]) => el('div', {}, el('dt', { textContent: t }), el('dd', { textContent: $m(n) }))));
+  $('extraText').textContent = b.theme === 'pinas' ? 'Diskarte mode: cards, balita, secret goals, 5-6 loans and palosebo' : 'Diskarte mode: cards, news, secret goals, loans and pole climbs'; $('potText').textContent = `Dues and fines collect at ${b.spaces[20].name}`; $('doubleText').textContent = `Double pay for landing exactly on ${b.spaces[0].name}`; drawRoster(); drawRules();
+}
+const drawRules = () => { const o = options(); $('rulesBtn').textContent = `Rules and settings: ${o.rounds ? `${o.rounds} rounds` : 'no round limit'}, Diskarte ${o.extras ? 'on' : 'off'}`; };
+$('rules').onchange = drawRules; $('r-graphics').value = graphics; $('r-graphics').oninput = e => setGraphics(e.target.value); $('rulesBtn').onclick = () => $('rules').showModal(); $('here').onclick = () => $('local').showModal(); for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 function drawRoster() {
   $('roster').replaceChildren(...seats.map((s, i) => {
     const box = el('input', { type: 'checkbox', checked: s.on, ariaLabel: `${LABEL[s.piece]} plays` }), name = el('input', { type: 'text', value: s.name, maxLength: 14, ariaLabel: `Name for ${LABEL[s.piece]}`, oninput: () => { s.name = name.value; } }), who = el('button', { className: 'who', type: 'button', textContent: s.bot ? 'Computer' : 'Person', onclick: () => { s.bot = !s.bot; who.textContent = s.bot ? 'Computer' : 'Person'; } });
@@ -432,9 +461,10 @@ function drawRoster() {
   })); ready();
 }
 const ready = () => { const n = seats.filter(s => s.on).length; $('start').disabled = n < 2 || n > 6; $('start').textContent = n > 6 ? 'Pick 6 at most' : n < 2 ? 'Pick at least 2' : `Start with ${n} players`; };
-function openSetup() { state = null; $('again').hidden = !store.get('dr-solo')?.state; pieces.forEach(p => p.removeFromParent()); drawNews(null); $('recap').hidden = true; mount(board); $('game').hidden = $('lobby').hidden = true; $('setup').hidden = false; director.menu(); view(); }
+function openSetup() { game++; busy = false; clock.pace = pace; state = null; $('again').hidden = !store.get('dr-solo')?.state; pieces.forEach(p => p.removeFromParent()); drawNews(null); $('recap').hidden = true; mount(board); $('game').hidden = $('lobby').hidden = true; $('setup').hidden = false; director.menu(); view(); }
 const tinted = list => { const used = new Set(); return list.map(s => { const color = used.has(s.color) ? COLORS.find(c => !used.has(c) && !list.some(q => q.color === c)) || COLORS.find(c => !used.has(c)) : s.color; used.add(color); return { ...s, color }; }); };
 function begin(saved, seatBots) {
+  game++; clock.pace = pace;
   auto = false; bots = net ? [] : seatBots || (saved ? [] : seats.filter(s => s.on).flatMap((s, i) => (s.bot ? [i] : [])));
   if (saved && !saved.debts) saved = null; // a save from an older version
   state = saved || newGame(board, tinted(seats.filter(s => s.on)).map(s => ({ ...s, name: s.name.trim() || LABEL[s.piece] })), undefined, { ...options(), auction: false });
@@ -444,20 +474,20 @@ function begin(saved, seatBots) {
   if (state.phase === 'buy') showDeed(state.players[state.turn].pos);
   dressPlayers(); drawActs(); stayAwake(); if (!net) { keep(); drive(); }
 }
-$('start').onclick = () => { wake(); begin(); };
-$('again').onclick = () => { const s = store.get('dr-solo'); if (!s) return; wake(); mount(s.board); begin(s.state, s.bots); };
-$('file').onchange = async e => {
+$('start').onclick = () => { wake(); $('local').close(); begin(); };
+$('again').onclick = () => { const s = store.get('dr-solo'); if (!s) return; wake(); mount(s.board); accentFor(s.board); begin(s.state, s.bots); };
+async function readBoard(e) {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; let b, bad;
   try { b = JSON.parse(await f.text()); if (isByahe(b)) b = fromByahe(b); bad = checkBoard(b); } catch (err) { bad = [`${f.name} is not valid JSON: ${err.message}`]; }
   $('problem').textContent = bad.length ? bad.slice(0, 5).join('\n') + (bad.length > 5 ? `\nand ${bad.length - 5} more` : '') : '';
-  if (!bad.length) { myBoard = b; $('mine').hidden = false; $('mineName').textContent = b.name; $('mine').querySelector('input').checked = true; chooseMap(); }
-};
+  if (!bad.length) { myBoard = b; level = ''; drawLevels(); choose('own'); }
+}
 
 // ---------- boot
 async function boot(saved) {
-  try { await Promise.race([Promise.all(['700 40px Gabarito', '800 40px Gabarito', '700 40px "Barlow Semi Condensed"', '400 40px "Alfa Slab One"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3000))]); } catch { /* fallback font */ }
-  portraits(); mount(saved?.board || await getBoard(mapId())); setupFor(board); resize();
-  fetch('/api/health').then(r => r.json()).then(j => j.rooms).catch(() => false).then(ok => { $('room').hidden = !ok; $('noroom').hidden = !!ok; $('auctionRow').hidden = $('timerRow').hidden = !ok; $('local').open = !ok; const old = ok && store.get('dr-room'); if (old) { $('resume').hidden = false; $('resume').textContent = `Return to room ${old.code}`; } });
+  try { await Promise.race([Promise.all(['700 40px Gabarito', '800 40px Gabarito', '700 40px "Barlow Semi Condensed"', '400 40px "Alfa Slab One"'].map(f => document.fonts.load(f, 'Aa₱€'))), new Promise(r => setTimeout(r, 3000))]); } catch { /* fallback font */ }
+  portraits(); LEVELS = await (await fetch('boards/index.json')).json(); const was = store.get('dr-level'); if (LEVELS.some(l => l.id === was)) level = was; const first = await getBoard(level); mount(saved?.board || first); drawLevels(); setupFor(board); resize(); $('levels').querySelector('[aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  fetch('/api/health').then(r => r.json()).then(j => j.rooms).catch(() => false).then(ok => { $('room').hidden = !ok; $('here').className = ok ? '' : 'go'; $('noroom').hidden = !!ok; $('auctionRow').hidden = $('timerRow').hidden = !ok; const old = ok && store.get('dr-room'); if (old) { $('resume').hidden = false; $('resume').textContent = `Return to room ${old.code}`; } });
   try { cast = await Promise.all(CAST.map(castFace)); } catch (err) { console.warn('No ready-made characters', err); }
   $('again').hidden = !store.get('dr-solo')?.state; director.menu(); director.tick(1); director.snap(); if (saved?.state) begin(saved.state, saved.bots);
   requestAnimationFrame(t => { last = t; frame(t); });
@@ -465,4 +495,4 @@ async function boot(saved) {
 const hot = window.claude?.hot; hot?.snapshot?.(() => (state && !net ? { state, board, bots } : {}));
 const run = d => boot(d).catch(err => { console.error(err); $('start').textContent = 'Could not start'; $('problem').textContent = 'The 3D view did not load. Reload the page, or try a browser with WebGL 2 turned on.'; });
 hot?.ready ? hot.ready(run) : run(hot?.data);
-window.deedRush = { get state() { return state; }, get busy() { return busy; }, get net() { return net; }, faces, bubble, dressPlayers, probe: () => [camera.position.toArray(), camera.aspect, renderer.info.render.calls, race?.who.map(w => w && [w.y, w.to])], clock, director, send, begin, renderer, thumbs };
+window.deedRush = { camera, get state() { return state; }, get busy() { return busy; }, get net() { return net; }, faces, bubble, dressPlayers, probe: () => [camera.position.toArray(), camera.aspect, renderer.info.render.calls, race?.who.map(w => w && [w.y, w.to])], clock, director, send, begin, renderer, thumbs };

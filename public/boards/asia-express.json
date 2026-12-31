@@ -1,0 +1,833 @@
+{
+ "schemaVersion": 1,
+ "name": "Asia Express",
+ "theme": "world",
+ "look": "asia",
+ "currency": {
+  "symbol": "$",
+  "startingCash": 1700,
+  "passStart": 240
+ },
+ "rules": {
+  "brigFine": 60,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "Lantern lanes",
+   "color": "#1f9e93",
+   "buildCost": 60
+  },
+  {
+   "id": "set2",
+   "name": "Temple trail",
+   "color": "#ee6a4c",
+   "buildCost": 60
+  },
+  {
+   "id": "set3",
+   "name": "Straits",
+   "color": "#7d5bbe",
+   "buildCost": 110
+  },
+  {
+   "id": "set4",
+   "name": "Long-tail coast",
+   "color": "#d4920f",
+   "buildCost": 110
+  },
+  {
+   "id": "set5",
+   "name": "Spice route",
+   "color": "#5a9e3a",
+   "buildCost": 160
+  },
+  {
+   "id": "set6",
+   "name": "Harbour lights",
+   "color": "#d4487f",
+   "buildCost": 160
+  },
+  {
+   "id": "set7",
+   "name": "Old capitals",
+   "color": "#3f63b5",
+   "buildCost": 210
+  },
+  {
+   "id": "set8",
+   "name": "Neon",
+   "color": "#a3263a",
+   "buildCost": 210
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "Departures"
+  },
+  {
+   "id": "hanoi",
+   "type": "property",
+   "name": "Hanoi",
+   "model": "hanoi",
+   "group": "set1",
+   "price": 70,
+   "mortgage": 35,
+   "rent": [
+    5,
+    25,
+    75,
+    175,
+    225,
+    275
+   ]
+  },
+  {
+   "id": "card-0",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "yangon",
+   "type": "property",
+   "name": "Yangon",
+   "model": "yangon",
+   "group": "set1",
+   "price": 80,
+   "mortgage": 40,
+   "rent": [
+    6,
+    30,
+    85,
+    200,
+    255,
+    310
+   ]
+  },
+  {
+   "id": "luang-prabang",
+   "type": "property",
+   "name": "Luang Prabang",
+   "model": "luangprabang",
+   "group": "set2",
+   "price": 110,
+   "mortgage": 55,
+   "rent": [
+    9,
+    40,
+    120,
+    285,
+    365,
+    445
+   ]
+  },
+  {
+   "id": "reunion-railway",
+   "type": "transit",
+   "name": "Reunion Railway",
+   "model": "train",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "night-market-haul",
+   "type": "tax",
+   "name": "Night Market Haul",
+   "model": "souvenir",
+   "amount": 150
+  },
+  {
+   "id": "kathmandu",
+   "type": "property",
+   "name": "Kathmandu",
+   "model": "kathmandu",
+   "group": "set2",
+   "price": 115,
+   "mortgage": 60,
+   "rent": [
+    9,
+    45,
+    125,
+    300,
+    380,
+    465
+   ]
+  },
+  {
+   "id": "siem-reap",
+   "type": "property",
+   "name": "Siem Reap",
+   "model": "siemreap",
+   "group": "set2",
+   "price": 130,
+   "mortgage": 65,
+   "rent": [
+    10,
+    50,
+    140,
+    335,
+    430,
+    525
+   ]
+  },
+  {
+   "id": "card-1",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "Held at Customs"
+  },
+  {
+   "id": "yogyakarta",
+   "type": "property",
+   "name": "Yogyakarta",
+   "model": "yogyakarta",
+   "group": "set3",
+   "price": 150,
+   "mortgage": 75,
+   "rent": [
+    12,
+    60,
+    170,
+    400,
+    515,
+    625
+   ]
+  },
+  {
+   "id": "bali",
+   "type": "property",
+   "name": "Bali",
+   "model": "bali",
+   "group": "set3",
+   "price": 155,
+   "mortgage": 80,
+   "rent": [
+    12,
+    60,
+    175,
+    415,
+    530,
+    645
+   ]
+  },
+  {
+   "id": "hillside-wind",
+   "type": "utility",
+   "name": "Hillside Wind",
+   "model": "windfarm",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "kuala-lumpur",
+   "type": "property",
+   "name": "Kuala Lumpur",
+   "model": "kualalumpur",
+   "group": "set3",
+   "price": 170,
+   "mortgage": 85,
+   "rent": [
+    14,
+    65,
+    190,
+    455,
+    580,
+    710
+   ]
+  },
+  {
+   "id": "island-ferry",
+   "type": "transit",
+   "name": "Island Ferry",
+   "model": "ferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "ha-long-bay",
+   "type": "property",
+   "name": "Ha Long Bay",
+   "model": "halong",
+   "group": "set4",
+   "price": 190,
+   "mortgage": 95,
+   "rent": [
+    16,
+    75,
+    220,
+    525,
+    670,
+    820
+   ]
+  },
+  {
+   "id": "card-2",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "krabi",
+   "type": "property",
+   "name": "Krabi",
+   "model": "krabi",
+   "group": "set4",
+   "price": 195,
+   "mortgage": 100,
+   "rent": [
+    16,
+    80,
+    225,
+    540,
+    690,
+    840
+   ]
+  },
+  {
+   "id": "bangkok",
+   "type": "property",
+   "name": "Bangkok",
+   "model": "bangkok",
+   "group": "set4",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    17,
+    85,
+    245,
+    580,
+    745,
+    905
+   ]
+  },
+  {
+   "id": "rest",
+   "type": "rest",
+   "name": "Poolside"
+  },
+  {
+   "id": "jaipur",
+   "type": "property",
+   "name": "Jaipur",
+   "model": "jaipur",
+   "group": "set5",
+   "price": 230,
+   "mortgage": 115,
+   "rent": [
+    20,
+    95,
+    275,
+    655,
+    840,
+    1025
+   ]
+  },
+  {
+   "id": "card-3",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "mumbai",
+   "type": "property",
+   "name": "Mumbai",
+   "model": "mumbai",
+   "group": "set5",
+   "price": 235,
+   "mortgage": 120,
+   "rent": [
+    20,
+    95,
+    280,
+    670,
+    855,
+    1045
+   ]
+  },
+  {
+   "id": "agra",
+   "type": "property",
+   "name": "Agra",
+   "model": "agra",
+   "group": "set5",
+   "price": 250,
+   "mortgage": 125,
+   "rent": [
+    21,
+    105,
+    300,
+    715,
+    910,
+    1110
+   ]
+  },
+  {
+   "id": "bullet-train",
+   "type": "transit",
+   "name": "Bullet Train",
+   "model": "mrt",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "busan",
+   "type": "property",
+   "name": "Busan",
+   "model": "busan",
+   "group": "set6",
+   "price": 270,
+   "mortgage": 135,
+   "rent": [
+    24,
+    115,
+    335,
+    795,
+    1015,
+    1235
+   ]
+  },
+  {
+   "id": "taipei",
+   "type": "property",
+   "name": "Taipei",
+   "model": "taipei",
+   "group": "set6",
+   "price": 275,
+   "mortgage": 140,
+   "rent": [
+    24,
+    115,
+    340,
+    810,
+    1035,
+    1260
+   ]
+  },
+  {
+   "id": "mekong-dam",
+   "type": "utility",
+   "name": "Mekong Dam",
+   "model": "dam",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "hong-kong",
+   "type": "property",
+   "name": "Hong Kong",
+   "model": "hongkong",
+   "group": "set6",
+   "price": 290,
+   "mortgage": 145,
+   "rent": [
+    26,
+    125,
+    360,
+    850,
+    1090,
+    1330
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Lost Passport"
+  },
+  {
+   "id": "kyoto",
+   "type": "property",
+   "name": "Kyoto",
+   "model": "kyoto",
+   "group": "set7",
+   "price": 310,
+   "mortgage": 155,
+   "rent": [
+    28,
+    135,
+    395,
+    940,
+    1200,
+    1465
+   ]
+  },
+  {
+   "id": "beijing",
+   "type": "property",
+   "name": "Beijing",
+   "model": "beijing",
+   "group": "set7",
+   "price": 315,
+   "mortgage": 160,
+   "rent": [
+    29,
+    135,
+    400,
+    955,
+    1220,
+    1485
+   ]
+  },
+  {
+   "id": "card-4",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "seoul",
+   "type": "property",
+   "name": "Seoul",
+   "model": "seoul",
+   "group": "set7",
+   "price": 330,
+   "mortgage": 165,
+   "rent": [
+    30,
+    145,
+    420,
+    1000,
+    1280,
+    1555
+   ]
+  },
+  {
+   "id": "budget-air",
+   "type": "transit",
+   "name": "Budget Air",
+   "model": "plane",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "visa-run",
+   "type": "tax",
+   "name": "Visa Run",
+   "model": "customs",
+   "amount": 90
+  },
+  {
+   "id": "singapore",
+   "type": "property",
+   "name": "Singapore",
+   "model": "singapore",
+   "group": "set8",
+   "price": 365,
+   "mortgage": 185,
+   "rent": [
+    34,
+    165,
+    475,
+    1135,
+    1455,
+    1770
+   ]
+  },
+  {
+   "id": "card-5",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "tokyo",
+   "type": "property",
+   "name": "Tokyo",
+   "model": "tokyo",
+   "group": "set8",
+   "price": 420,
+   "mortgage": 210,
+   "rent": [
+    39,
+    190,
+    550,
+    1305,
+    1675,
+    2040
+   ]
+  }
+ ],
+ "decks": {
+  "postcard": [
+   {
+    "text": "Cherry blossoms have opened. Go to Kyoto.",
+    "effect": {
+     "type": "moveTo",
+     "space": "kyoto"
+    }
+   },
+   {
+    "text": "The surf report is perfect. Go to Bali.",
+    "effect": {
+     "type": "moveTo",
+     "space": "bali"
+    }
+   },
+   {
+    "text": "Street noodles at midnight. Go to Hanoi.",
+    "effect": {
+     "type": "moveTo",
+     "space": "hanoi"
+    }
+   },
+   {
+    "text": "The last train leaves in four minutes. Catch the nearest ride at double fare.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "You followed a cat down an alley. Go back 2 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -2
+    }
+   },
+   {
+    "text": "Your noodle review goes viral. Collect $130.",
+    "effect": {
+     "type": "receive",
+     "amount": 130
+    }
+   },
+   {
+    "text": "You win the karaoke round. Collect $50.",
+    "effect": {
+     "type": "receive",
+     "amount": 50
+    }
+   },
+   {
+    "text": "Extra spicy was a mistake. Pay $15 for milk.",
+    "effect": {
+     "type": "pay",
+     "amount": 15
+    }
+   },
+   {
+    "text": "Hotpot is on you. Pay each player $30.",
+    "effect": {
+     "type": "payEach",
+     "amount": 30
+    }
+   },
+   {
+    "text": "Chewing gum in the wrong country. Go to customs.",
+    "effect": {
+     "type": "goBrig"
+    }
+   }
+  ],
+  "luggage": [
+   {
+    "text": "Red envelopes at the start. Advance to Departures.",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Lucky envelope. Collect $88.",
+    "effect": {
+     "type": "receive",
+     "amount": 88
+    }
+   },
+   {
+    "text": "You bargained well. Collect $40.",
+    "effect": {
+     "type": "receive",
+     "amount": 40
+    }
+   },
+   {
+    "text": "Refund on a cancelled tour. Collect $150.",
+    "effect": {
+     "type": "receive",
+     "amount": 150
+    }
+   },
+   {
+    "text": "Mahjong night goes your way. Collect $25 from each player.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 25
+    }
+   },
+   {
+    "text": "Three more tea sets. Pay $60.",
+    "effect": {
+     "type": "pay",
+     "amount": 60
+    }
+   },
+   {
+    "text": "Tailored suit, ready by morning. Pay $85.",
+    "effect": {
+     "type": "pay",
+     "amount": 85
+    }
+   },
+   {
+    "text": "Monsoon-proof the roof. Pay $30 per house and $110 per landmark.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 30,
+     "landmark": 110
+    }
+   },
+   {
+    "text": "The aunties vouch for you. Leave customs free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "You sell your spare rail pass. Collect $45.",
+    "effect": {
+     "type": "receive",
+     "amount": 45
+    }
+   }
+  ]
+ },
+ "news": [
+  {
+   "title": "Lunar New Year",
+   "text": "Hong Kong, Taipei, Beijing and Singapore charge double.",
+   "effect": {
+    "models": [
+     "hongkong",
+     "taipei",
+     "beijing",
+     "singapore"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Monsoon",
+   "text": "Ha Long Bay, Krabi, Bangkok and Mumbai earn half.",
+   "effect": {
+    "models": [
+     "halong",
+     "krabi",
+     "bangkok",
+     "mumbai"
+    ],
+    "rent": 0.5
+   },
+   "sky": "rain"
+  },
+  {
+   "title": "Blossom season",
+   "text": "Kyoto, Tokyo and Seoul charge double.",
+   "effect": {
+    "models": [
+     "kyoto",
+     "tokyo",
+     "seoul"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Golden Week",
+   "text": "Every ride charges double.",
+   "effect": {
+    "types": [
+     "transit"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Festival of lights",
+   "text": "Jaipur, Mumbai and Agra charge double.",
+   "effect": {
+    "models": [
+     "jaipur",
+     "mumbai",
+     "agra"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Low reservoir",
+   "text": "Utilities earn nothing.",
+   "effect": {
+    "types": [
+     "utility"
+    ],
+    "rent": 0
+   },
+   "sky": "dark"
+  },
+  {
+   "title": "Bumper bonus",
+   "text": "Departures pays half as much again.",
+   "effect": {
+    "pass": 1.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Bamboo scaffolding",
+   "text": "Buildings cost half this round.",
+   "effect": {
+    "build": 0.5
+   },
+   "sky": ""
+  }
+ ]
+}

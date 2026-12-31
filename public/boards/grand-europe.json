@@ -1,0 +1,832 @@
+{
+ "schemaVersion": 1,
+ "name": "Grand Europe",
+ "theme": "world",
+ "look": "europe",
+ "currency": {
+  "symbol": "€",
+  "startingCash": 1900,
+  "passStart": 200
+ },
+ "rules": {
+  "brigFine": 60,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "River towns",
+   "color": "#1f9e93",
+   "buildCost": 60
+  },
+  {
+   "id": "set2",
+   "name": "Old walls",
+   "color": "#ee6a4c",
+   "buildCost": 60
+  },
+  {
+   "id": "set3",
+   "name": "Aegean",
+   "color": "#7d5bbe",
+   "buildCost": 110
+  },
+  {
+   "id": "set4",
+   "name": "Iberia",
+   "color": "#d4920f",
+   "buildCost": 110
+  },
+  {
+   "id": "set5",
+   "name": "The north",
+   "color": "#5a9e3a",
+   "buildCost": 160
+  },
+  {
+   "id": "set6",
+   "name": "Castles and waltzes",
+   "color": "#d4487f",
+   "buildCost": 160
+  },
+  {
+   "id": "set7",
+   "name": "La dolce vita",
+   "color": "#3f63b5",
+   "buildCost": 210
+  },
+  {
+   "id": "set8",
+   "name": "Capitals",
+   "color": "#a3263a",
+   "buildCost": 210
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "Departures"
+  },
+  {
+   "id": "porto",
+   "type": "property",
+   "name": "Porto",
+   "model": "porto",
+   "group": "set1",
+   "price": 70,
+   "mortgage": 35,
+   "rent": [
+    5,
+    25,
+    75,
+    175,
+    225,
+    275
+   ]
+  },
+  {
+   "id": "card-0",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "krako-w",
+   "type": "property",
+   "name": "Kraków",
+   "model": "krakow",
+   "group": "set1",
+   "price": 80,
+   "mortgage": 40,
+   "rent": [
+    6,
+    30,
+    85,
+    200,
+    255,
+    310
+   ]
+  },
+  {
+   "id": "budapest",
+   "type": "property",
+   "name": "Budapest",
+   "model": "budapest",
+   "group": "set2",
+   "price": 110,
+   "mortgage": 55,
+   "rent": [
+    9,
+    40,
+    120,
+    285,
+    365,
+    445
+   ]
+  },
+  {
+   "id": "night-train",
+   "type": "transit",
+   "name": "Night Train",
+   "model": "train",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "city-tax",
+   "type": "tax",
+   "name": "City Tax",
+   "model": "customs",
+   "amount": 150
+  },
+  {
+   "id": "dubrovnik",
+   "type": "property",
+   "name": "Dubrovnik",
+   "model": "dubrovnik",
+   "group": "set2",
+   "price": 115,
+   "mortgage": 60,
+   "rent": [
+    9,
+    45,
+    125,
+    300,
+    380,
+    465
+   ]
+  },
+  {
+   "id": "prague",
+   "type": "property",
+   "name": "Prague",
+   "model": "prague",
+   "group": "set2",
+   "price": 130,
+   "mortgage": 65,
+   "rent": [
+    10,
+    50,
+    140,
+    335,
+    430,
+    525
+   ]
+  },
+  {
+   "id": "card-1",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "Held at Customs"
+  },
+  {
+   "id": "athens",
+   "type": "property",
+   "name": "Athens",
+   "model": "athens",
+   "group": "set3",
+   "price": 150,
+   "mortgage": 75,
+   "rent": [
+    12,
+    60,
+    170,
+    400,
+    515,
+    625
+   ]
+  },
+  {
+   "id": "istanbul",
+   "type": "property",
+   "name": "Istanbul",
+   "model": "istanbul",
+   "group": "set3",
+   "price": 155,
+   "mortgage": 80,
+   "rent": [
+    12,
+    60,
+    175,
+    415,
+    530,
+    645
+   ]
+  },
+  {
+   "id": "north-sea-wind",
+   "type": "utility",
+   "name": "North Sea Wind",
+   "model": "windfarm",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "santorini",
+   "type": "property",
+   "name": "Santorini",
+   "model": "santorini",
+   "group": "set3",
+   "price": 170,
+   "mortgage": 85,
+   "rent": [
+    14,
+    65,
+    190,
+    455,
+    580,
+    710
+   ]
+  },
+  {
+   "id": "baltic-ferry",
+   "type": "transit",
+   "name": "Baltic Ferry",
+   "model": "ferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "lisbon",
+   "type": "property",
+   "name": "Lisbon",
+   "model": "lisbon",
+   "group": "set4",
+   "price": 190,
+   "mortgage": 95,
+   "rent": [
+    16,
+    75,
+    220,
+    525,
+    670,
+    820
+   ]
+  },
+  {
+   "id": "card-2",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "seville",
+   "type": "property",
+   "name": "Seville",
+   "model": "seville",
+   "group": "set4",
+   "price": 195,
+   "mortgage": 100,
+   "rent": [
+    16,
+    80,
+    225,
+    540,
+    690,
+    840
+   ]
+  },
+  {
+   "id": "barcelona",
+   "type": "property",
+   "name": "Barcelona",
+   "model": "barcelona",
+   "group": "set4",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    17,
+    85,
+    245,
+    580,
+    745,
+    905
+   ]
+  },
+  {
+   "id": "rest",
+   "type": "rest",
+   "name": "Poolside"
+  },
+  {
+   "id": "reykjavi-k",
+   "type": "property",
+   "name": "Reykjavík",
+   "model": "reykjavik",
+   "group": "set5",
+   "price": 230,
+   "mortgage": 115,
+   "rent": [
+    20,
+    95,
+    275,
+    655,
+    840,
+    1025
+   ]
+  },
+  {
+   "id": "card-3",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "copenhagen",
+   "type": "property",
+   "name": "Copenhagen",
+   "model": "copenhagen",
+   "group": "set5",
+   "price": 235,
+   "mortgage": 120,
+   "rent": [
+    20,
+    95,
+    280,
+    670,
+    855,
+    1045
+   ]
+  },
+  {
+   "id": "amsterdam",
+   "type": "property",
+   "name": "Amsterdam",
+   "model": "amsterdam",
+   "group": "set5",
+   "price": 250,
+   "mortgage": 125,
+   "rent": [
+    21,
+    105,
+    300,
+    715,
+    910,
+    1110
+   ]
+  },
+  {
+   "id": "alpine-railway",
+   "type": "transit",
+   "name": "Alpine Railway",
+   "model": "train",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "berlin",
+   "type": "property",
+   "name": "Berlin",
+   "model": "berlin",
+   "group": "set6",
+   "price": 270,
+   "mortgage": 135,
+   "rent": [
+    24,
+    115,
+    335,
+    795,
+    1015,
+    1235
+   ]
+  },
+  {
+   "id": "vienna",
+   "type": "property",
+   "name": "Vienna",
+   "model": "vienna",
+   "group": "set6",
+   "price": 275,
+   "mortgage": 140,
+   "rent": [
+    24,
+    115,
+    340,
+    810,
+    1035,
+    1260
+   ]
+  },
+  {
+   "id": "alpine-dam",
+   "type": "utility",
+   "name": "Alpine Dam",
+   "model": "dam",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "bavaria",
+   "type": "property",
+   "name": "Bavaria",
+   "model": "bavaria",
+   "group": "set6",
+   "price": 290,
+   "mortgage": 145,
+   "rent": [
+    26,
+    125,
+    360,
+    850,
+    1090,
+    1330
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Lost Passport"
+  },
+  {
+   "id": "pisa",
+   "type": "property",
+   "name": "Pisa",
+   "model": "pisa",
+   "group": "set7",
+   "price": 310,
+   "mortgage": 155,
+   "rent": [
+    28,
+    135,
+    395,
+    940,
+    1200,
+    1465
+   ]
+  },
+  {
+   "id": "venice",
+   "type": "property",
+   "name": "Venice",
+   "model": "venice",
+   "group": "set7",
+   "price": 315,
+   "mortgage": 160,
+   "rent": [
+    29,
+    135,
+    400,
+    955,
+    1220,
+    1485
+   ]
+  },
+  {
+   "id": "card-4",
+   "type": "event",
+   "name": "Postcard",
+   "deck": "postcard"
+  },
+  {
+   "id": "rome",
+   "type": "property",
+   "name": "Rome",
+   "model": "rome",
+   "group": "set7",
+   "price": 330,
+   "mortgage": 165,
+   "rent": [
+    30,
+    145,
+    420,
+    1000,
+    1280,
+    1555
+   ]
+  },
+  {
+   "id": "island-flight",
+   "type": "transit",
+   "name": "Island Flight",
+   "model": "plane",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "chocolate-budget",
+   "type": "tax",
+   "name": "Chocolate Budget",
+   "model": "souvenir",
+   "amount": 90
+  },
+  {
+   "id": "london",
+   "type": "property",
+   "name": "London",
+   "model": "london",
+   "group": "set8",
+   "price": 365,
+   "mortgage": 185,
+   "rent": [
+    34,
+    165,
+    475,
+    1135,
+    1455,
+    1770
+   ]
+  },
+  {
+   "id": "card-5",
+   "type": "event",
+   "name": "Lost Luggage",
+   "deck": "luggage"
+  },
+  {
+   "id": "paris",
+   "type": "property",
+   "name": "Paris",
+   "model": "paris",
+   "group": "set8",
+   "price": 420,
+   "mortgage": 210,
+   "rent": [
+    39,
+    190,
+    550,
+    1305,
+    1675,
+    2040
+   ]
+  }
+ ],
+ "decks": {
+  "postcard": [
+   {
+    "text": "You left your scarf in Vienna. Go back for it.",
+    "effect": {
+     "type": "moveTo",
+     "space": "vienna"
+    }
+   },
+   {
+    "text": "Gondola for two. Go to Venice.",
+    "effect": {
+     "type": "moveTo",
+     "space": "venice"
+    }
+   },
+   {
+    "text": "Northern lights tonight. Go to Reykjavík.",
+    "effect": {
+     "type": "moveTo",
+     "space": "reykjavi-k"
+    }
+   },
+   {
+    "text": "A rail strike ends early. Take the nearest ride at double fare.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "Cobblestones and high heels. Go back 3 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -3
+    }
+   },
+   {
+    "text": "Your accordion finds an audience. Collect €70.",
+    "effect": {
+     "type": "receive",
+     "amount": 70
+    }
+   },
+   {
+    "text": "You guess the wine correctly. Collect €110.",
+    "effect": {
+     "type": "receive",
+     "amount": 110
+    }
+   },
+   {
+    "text": "Tap water was not free. Pay €15.",
+    "effect": {
+     "type": "pay",
+     "amount": 15
+    }
+   },
+   {
+    "text": "Gelato for everyone. Pay each player €20.",
+    "effect": {
+     "type": "payEach",
+     "amount": 20
+    }
+   },
+   {
+    "text": "Unstamped train ticket. Go to customs.",
+    "effect": {
+     "type": "goBrig"
+    }
+   }
+  ],
+  "luggage": [
+   {
+    "text": "A new rail pass. Advance to Departures.",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Grandmother posts you some cash. Collect €50.",
+    "effect": {
+     "type": "receive",
+     "amount": 50
+    }
+   },
+   {
+    "text": "Football sweepstake. Collect €160.",
+    "effect": {
+     "type": "receive",
+     "amount": 160
+    }
+   },
+   {
+    "text": "Bottle deposits. Collect €20.",
+    "effect": {
+     "type": "receive",
+     "amount": 20
+    }
+   },
+   {
+    "text": "You split the bill, in your favour. Collect €20 from each player.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 20
+    }
+   },
+   {
+    "text": "Six museums in one day. Pay €65.",
+    "effect": {
+     "type": "pay",
+     "amount": 65
+    }
+   },
+   {
+    "text": "Fondue set, never used. Pay €40.",
+    "effect": {
+     "type": "pay",
+     "amount": 40
+    }
+   },
+   {
+    "text": "Listed-building repairs. Pay €35 per house and €125 per landmark.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 35,
+     "landmark": 125
+    }
+   },
+   {
+    "text": "A diplomat owes you a favour. Leave customs free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "Your flea-market clock is genuine. Collect €140.",
+    "effect": {
+     "type": "receive",
+     "amount": 140
+    }
+   }
+  ]
+ },
+ "news": [
+  {
+   "title": "Christmas markets",
+   "text": "Prague, Vienna, Berlin and Bavaria charge double.",
+   "effect": {
+    "models": [
+     "prague",
+     "vienna",
+     "berlin",
+     "bavaria"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "August holidays",
+   "text": "Aegean rents double.",
+   "effect": {
+    "models": [
+     "athens",
+     "istanbul",
+     "santorini"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Drizzle",
+   "text": "London, Amsterdam and Copenhagen earn half.",
+   "effect": {
+    "models": [
+     "london",
+     "amsterdam",
+     "copenhagen"
+    ],
+    "rent": 0.5
+   },
+   "sky": "rain"
+  },
+  {
+   "title": "Rail strike",
+   "text": "Rides earn nothing this round.",
+   "effect": {
+    "types": [
+     "transit"
+    ],
+    "rent": 0
+   },
+   "sky": ""
+  },
+  {
+   "title": "Song contest",
+   "text": "Lisbon, Seville and Barcelona charge double.",
+   "effect": {
+    "models": [
+     "lisbon",
+     "seville",
+     "barcelona"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Frozen turbines",
+   "text": "Utilities earn nothing.",
+   "effect": {
+    "types": [
+     "utility"
+    ],
+    "rent": 0
+   },
+   "sky": "dark"
+  },
+  {
+   "title": "Summer bonus",
+   "text": "Departures pays half as much again.",
+   "effect": {
+    "pass": 1.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Renovation grant",
+   "text": "Buildings cost half this round.",
+   "effect": {
+    "build": 0.5
+   },
+   "sky": ""
+  }
+ ]
+}
