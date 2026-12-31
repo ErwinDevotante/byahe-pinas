@@ -1,0 +1,708 @@
+{
+ "schemaVersion": 1,
+ "name": "Harbour City",
+ "currency": {
+  "symbol": "$",
+  "startingCash": 1800,
+  "passStart": 220
+ },
+ "rules": {
+  "brigFine": 60,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "docks",
+   "name": "Docks",
+   "color": "#1f9e93",
+   "buildCost": 60
+  },
+  {
+   "id": "fishmarket",
+   "name": "Fish market",
+   "color": "#ee6a4c",
+   "buildCost": 60
+  },
+  {
+   "id": "ropeworks",
+   "name": "Ropeworks",
+   "color": "#7d5bbe",
+   "buildCost": 110
+  },
+  {
+   "id": "oldtown",
+   "name": "Old town",
+   "color": "#d4920f",
+   "buildCost": 110
+  },
+  {
+   "id": "gardens",
+   "name": "Gardens",
+   "color": "#5a9e3a",
+   "buildCost": 160
+  },
+  {
+   "id": "arts",
+   "name": "Arts quarter",
+   "color": "#d4487f",
+   "buildCost": 160
+  },
+  {
+   "id": "hilltop",
+   "name": "Hilltop",
+   "color": "#3f63b5",
+   "buildCost": 210
+  },
+  {
+   "id": "marina",
+   "name": "Marina",
+   "color": "#a3263a",
+   "buildCost": 210
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "Lighthouse"
+  },
+  {
+   "id": "net-lane",
+   "type": "property",
+   "name": "Net Lane",
+   "group": "docks",
+   "price": 70,
+   "mortgage": 35,
+   "rent": [
+    5,
+    25,
+    75,
+    175,
+    225,
+    275
+   ]
+  },
+  {
+   "id": "tide-1",
+   "type": "event",
+   "name": "Tide",
+   "deck": "tide"
+  },
+  {
+   "id": "barnacle-row",
+   "type": "property",
+   "name": "Barnacle Row",
+   "group": "docks",
+   "price": 80,
+   "mortgage": 40,
+   "rent": [
+    6,
+    30,
+    85,
+    200,
+    255,
+    310
+   ]
+  },
+  {
+   "id": "herring-steps",
+   "type": "property",
+   "name": "Herring Steps",
+   "group": "fishmarket",
+   "price": 110,
+   "mortgage": 55,
+   "rent": [
+    9,
+    40,
+    120,
+    285,
+    365,
+    445
+   ]
+  },
+  {
+   "id": "gull-ferry",
+   "type": "transit",
+   "name": "Gull Ferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "harbour-dues",
+   "type": "tax",
+   "name": "Harbour Dues",
+   "amount": 150
+  },
+  {
+   "id": "kipper-street",
+   "type": "property",
+   "name": "Kipper Street",
+   "group": "fishmarket",
+   "price": 115,
+   "mortgage": 60,
+   "rent": [
+    9,
+    45,
+    125,
+    300,
+    380,
+    465
+   ]
+  },
+  {
+   "id": "oyster-yard",
+   "type": "property",
+   "name": "Oyster Yard",
+   "group": "fishmarket",
+   "price": 130,
+   "mortgage": 65,
+   "rent": [
+    10,
+    50,
+    140,
+    335,
+    430,
+    525
+   ]
+  },
+  {
+   "id": "post-1",
+   "type": "event",
+   "name": "Bottle Post",
+   "deck": "post"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "The Brig"
+  },
+  {
+   "id": "hemp-walk",
+   "type": "property",
+   "name": "Hemp Walk",
+   "group": "ropeworks",
+   "price": 150,
+   "mortgage": 75,
+   "rent": [
+    12,
+    60,
+    170,
+    400,
+    515,
+    625
+   ]
+  },
+  {
+   "id": "splice-alley",
+   "type": "property",
+   "name": "Splice Alley",
+   "group": "ropeworks",
+   "price": 155,
+   "mortgage": 80,
+   "rent": [
+    12,
+    60,
+    175,
+    415,
+    530,
+    645
+   ]
+  },
+  {
+   "id": "tide-mill",
+   "type": "utility",
+   "name": "Tide Mill",
+   "model": "watermill",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "bosun-court",
+   "type": "property",
+   "name": "Bosun Court",
+   "group": "ropeworks",
+   "price": 170,
+   "mortgage": 85,
+   "rent": [
+    14,
+    65,
+    190,
+    455,
+    580,
+    710
+   ]
+  },
+  {
+   "id": "heron-ferry",
+   "type": "transit",
+   "name": "Heron Ferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "candle-street",
+   "type": "property",
+   "name": "Candle Street",
+   "group": "oldtown",
+   "price": 190,
+   "mortgage": 95,
+   "rent": [
+    16,
+    75,
+    220,
+    525,
+    670,
+    820
+   ]
+  },
+  {
+   "id": "tide-2",
+   "type": "event",
+   "name": "Tide",
+   "deck": "tide"
+  },
+  {
+   "id": "cooper-hill",
+   "type": "property",
+   "name": "Cooper Hill",
+   "group": "oldtown",
+   "price": 195,
+   "mortgage": 100,
+   "rent": [
+    16,
+    80,
+    225,
+    540,
+    690,
+    840
+   ]
+  },
+  {
+   "id": "clocktower-square",
+   "type": "property",
+   "name": "Clocktower Square",
+   "group": "oldtown",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    17,
+    85,
+    245,
+    580,
+    745,
+    905
+   ]
+  },
+  {
+   "id": "market",
+   "type": "rest",
+   "name": "Sunday Market"
+  },
+  {
+   "id": "fig-terrace",
+   "type": "property",
+   "name": "Fig Terrace",
+   "group": "gardens",
+   "price": 230,
+   "mortgage": 115,
+   "rent": [
+    20,
+    95,
+    275,
+    655,
+    840,
+    1025
+   ]
+  },
+  {
+   "id": "post-2",
+   "type": "event",
+   "name": "Bottle Post",
+   "deck": "post"
+  },
+  {
+   "id": "glasshouse-road",
+   "type": "property",
+   "name": "Glasshouse Road",
+   "group": "gardens",
+   "price": 235,
+   "mortgage": 120,
+   "rent": [
+    20,
+    95,
+    280,
+    670,
+    855,
+    1045
+   ]
+  },
+  {
+   "id": "pergola-walk",
+   "type": "property",
+   "name": "Pergola Walk",
+   "group": "gardens",
+   "price": 250,
+   "mortgage": 125,
+   "rent": [
+    21,
+    105,
+    300,
+    715,
+    910,
+    1110
+   ]
+  },
+  {
+   "id": "puffin-ferry",
+   "type": "transit",
+   "name": "Puffin Ferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "paintbox-lane",
+   "type": "property",
+   "name": "Paintbox Lane",
+   "group": "arts",
+   "price": 270,
+   "mortgage": 135,
+   "rent": [
+    24,
+    115,
+    335,
+    795,
+    1015,
+    1235
+   ]
+  },
+  {
+   "id": "foundry-loft",
+   "type": "property",
+   "name": "Foundry Loft",
+   "group": "arts",
+   "price": 275,
+   "mortgage": 140,
+   "rent": [
+    24,
+    115,
+    340,
+    810,
+    1035,
+    1260
+   ]
+  },
+  {
+   "id": "wind-farm",
+   "type": "utility",
+   "name": "Wind Farm",
+   "model": "windmill",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "organ-street",
+   "type": "property",
+   "name": "Organ Street",
+   "group": "arts",
+   "price": 290,
+   "mortgage": 145,
+   "rent": [
+    26,
+    125,
+    360,
+    850,
+    1090,
+    1330
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Harbour Patrol"
+  },
+  {
+   "id": "kite-hill",
+   "type": "property",
+   "name": "Kite Hill",
+   "group": "hilltop",
+   "price": 310,
+   "mortgage": 155,
+   "rent": [
+    28,
+    135,
+    395,
+    940,
+    1200,
+    1465
+   ]
+  },
+  {
+   "id": "swallow-crescent",
+   "type": "property",
+   "name": "Swallow Crescent",
+   "group": "hilltop",
+   "price": 315,
+   "mortgage": 160,
+   "rent": [
+    29,
+    135,
+    400,
+    955,
+    1220,
+    1485
+   ]
+  },
+  {
+   "id": "tide-3",
+   "type": "event",
+   "name": "Tide",
+   "deck": "tide"
+  },
+  {
+   "id": "observatory-rise",
+   "type": "property",
+   "name": "Observatory Rise",
+   "group": "hilltop",
+   "price": 330,
+   "mortgage": 165,
+   "rent": [
+    30,
+    145,
+    420,
+    1000,
+    1280,
+    1555
+   ]
+  },
+  {
+   "id": "cormorant-ferry",
+   "type": "transit",
+   "name": "Cormorant Ferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "customs-house",
+   "type": "tax",
+   "name": "Customs House",
+   "amount": 90
+  },
+  {
+   "id": "regatta-quay",
+   "type": "property",
+   "name": "Regatta Quay",
+   "group": "marina",
+   "price": 365,
+   "mortgage": 185,
+   "rent": [
+    34,
+    165,
+    475,
+    1135,
+    1455,
+    1770
+   ]
+  },
+  {
+   "id": "post-3",
+   "type": "event",
+   "name": "Bottle Post",
+   "deck": "post"
+  },
+  {
+   "id": "admiral-point",
+   "type": "property",
+   "name": "Admiral Point",
+   "group": "marina",
+   "price": 420,
+   "mortgage": 210,
+   "rent": [
+    39,
+    190,
+    550,
+    1305,
+    1675,
+    2040
+   ]
+  }
+ ],
+ "decks": {
+  "tide": [
+   {
+    "text": "Low tide uncovers a chest under the pier.",
+    "effect": {
+     "type": "receive",
+     "amount": 120
+    }
+   },
+   {
+    "text": "A storm rips the awnings off your shops.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 25,
+     "landmark": 90
+    }
+   },
+   {
+    "text": "The current carries you three spaces on.",
+    "effect": {
+     "type": "moveBy",
+     "steps": 3
+    }
+   },
+   {
+    "text": "An undertow drags you back two spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -2
+    }
+   },
+   {
+    "text": "Fog rolls in. Take the next ferry instead.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit"
+    }
+   },
+   {
+    "text": "You moored on the patrol boat. Go to The Brig.",
+    "effect": {
+     "type": "goBrig"
+    }
+   },
+   {
+    "text": "Follow the beam home to the Lighthouse.",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Barnacles again. Pay for a hull scrape.",
+    "effect": {
+     "type": "pay",
+     "amount": 70
+    }
+   },
+   {
+    "text": "Your crab wins best in show.",
+    "effect": {
+     "type": "receive",
+     "amount": 45
+    }
+   },
+   {
+    "text": "Perfect kite weather. Head for Kite Hill.",
+    "effect": {
+     "type": "moveTo",
+     "space": "kite-hill"
+    }
+   }
+  ],
+  "post": [
+   {
+    "text": "A great-aunt you never met left you her boathouse savings.",
+    "effect": {
+     "type": "receive",
+     "amount": 160
+    }
+   },
+   {
+    "text": "It is your round at the Anchor. Pay every player.",
+    "effect": {
+     "type": "payEach",
+     "amount": 20
+    }
+   },
+   {
+    "text": "Your sea shanty choir sells out. Everyone buys a ticket.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 25
+    }
+   },
+   {
+    "text": "The harbour master owes you a favour. Keep this to leave The Brig.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "Lost a paddle. Buy another one.",
+    "effect": {
+     "type": "pay",
+     "amount": 35
+    }
+   },
+   {
+    "text": "You are invited to the Sunday Market. Bring nothing.",
+    "effect": {
+     "type": "moveTo",
+     "space": "market"
+    }
+   },
+   {
+    "text": "A rare stamp on the envelope turns out to be valuable.",
+    "effect": {
+     "type": "receive",
+     "amount": 75
+    }
+   },
+   {
+    "text": "Parking fine for a rowing boat.",
+    "effect": {
+     "type": "pay",
+     "amount": 55
+    }
+   },
+   {
+    "text": "The regatta wants you at the front. Go to Regatta Quay.",
+    "effect": {
+     "type": "moveTo",
+     "space": "regatta-quay"
+    }
+   },
+   {
+    "text": "Dues refund. The clerk apologises at length.",
+    "effect": {
+     "type": "receive",
+     "amount": 90
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,823 @@
+{
+ "schemaVersion": 1,
+ "name": "Biyahe Pinas",
+ "theme": "pinas",
+ "currency": {
+  "symbol": "₱",
+  "startingCash": 1500000,
+  "passStart": 200000
+ },
+ "rules": {
+  "brigFine": 50000,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "Sagada and Laoag",
+   "color": "#8b4513",
+   "buildCost": 50000
+  },
+  {
+   "id": "set2",
+   "name": "Vigan, Zamboanga City and Batangas",
+   "color": "#aae0fa",
+   "buildCost": 50000
+  },
+  {
+   "id": "set3",
+   "name": "Subic, La Trinidad and Iloilo City",
+   "color": "#d93a96",
+   "buildCost": 100000
+  },
+  {
+   "id": "set4",
+   "name": "Dumaguete, Bacolod and Davao City",
+   "color": "#f7941d",
+   "buildCost": 100000
+  },
+  {
+   "id": "set5",
+   "name": "Siargao, Cagayan de Oro and Tagaytay",
+   "color": "#ed1b24",
+   "buildCost": 150000
+  },
+  {
+   "id": "set6",
+   "name": "El Nido, Mactan and Panglao",
+   "color": "#fef200",
+   "buildCost": 150000
+  },
+  {
+   "id": "set7",
+   "name": "Cebu City, Baguio and Boracay",
+   "color": "#1fb25a",
+   "buildCost": 200000
+  },
+  {
+   "id": "set8",
+   "name": "Bonifacio Global City and Makati CBD",
+   "color": "#0072bb",
+   "buildCost": 200000
+  }
+ ],
+ "spaces": [
+  {
+   "id": "sq00",
+   "type": "start",
+   "name": "GO"
+  },
+  {
+   "id": "sq01",
+   "type": "property",
+   "name": "Sagada",
+   "model": "sagada",
+   "price": 60000,
+   "mortgage": 30000,
+   "rent": [
+    2000,
+    10000,
+    30000,
+    90000,
+    160000,
+    250000
+   ],
+   "group": "set1"
+  },
+  {
+   "id": "sq02",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "sq03",
+   "type": "property",
+   "name": "Laoag",
+   "model": "laoag",
+   "price": 60000,
+   "mortgage": 30000,
+   "rent": [
+    4000,
+    20000,
+    60000,
+    180000,
+    320000,
+    450000
+   ],
+   "group": "set1"
+  },
+  {
+   "id": "sq04",
+   "type": "tax",
+   "name": "BIR Income Tax",
+   "model": "bir",
+   "amount": 200000
+  },
+  {
+   "id": "sq05",
+   "type": "transit",
+   "name": "LRT-1",
+   "model": "lrt",
+   "price": 200000,
+   "mortgage": 100000,
+   "rent": [
+    25000,
+    50000,
+    100000,
+    200000
+   ]
+  },
+  {
+   "id": "sq06",
+   "type": "property",
+   "name": "Vigan",
+   "model": "vigan",
+   "price": 100000,
+   "mortgage": 50000,
+   "rent": [
+    6000,
+    30000,
+    90000,
+    270000,
+    400000,
+    550000
+   ],
+   "group": "set2"
+  },
+  {
+   "id": "sq07",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "sq08",
+   "type": "property",
+   "name": "Zamboanga City",
+   "model": "zamboanga",
+   "price": 100000,
+   "mortgage": 50000,
+   "rent": [
+    6000,
+    30000,
+    90000,
+    270000,
+    400000,
+    550000
+   ],
+   "group": "set2"
+  },
+  {
+   "id": "sq09",
+   "type": "property",
+   "name": "Batangas",
+   "model": "batangas",
+   "price": 120000,
+   "mortgage": 60000,
+   "rent": [
+    8000,
+    40000,
+    100000,
+    300000,
+    450000,
+    600000
+   ],
+   "group": "set2"
+  },
+  {
+   "id": "sq10",
+   "type": "brig",
+   "name": "Kulungan"
+  },
+  {
+   "id": "sq11",
+   "type": "property",
+   "name": "Subic",
+   "model": "subic",
+   "price": 140000,
+   "mortgage": 70000,
+   "rent": [
+    10000,
+    50000,
+    150000,
+    450000,
+    625000,
+    750000
+   ],
+   "group": "set3"
+  },
+  {
+   "id": "sq12",
+   "type": "utility",
+   "name": "Meralco",
+   "model": "meralco",
+   "price": 150000,
+   "mortgage": 75000,
+   "multiplier": [
+    4000,
+    10000
+   ]
+  },
+  {
+   "id": "sq13",
+   "type": "property",
+   "name": "La Trinidad",
+   "model": "latrinidad",
+   "price": 140000,
+   "mortgage": 70000,
+   "rent": [
+    10000,
+    50000,
+    150000,
+    450000,
+    625000,
+    750000
+   ],
+   "group": "set3"
+  },
+  {
+   "id": "sq14",
+   "type": "property",
+   "name": "Iloilo City",
+   "model": "iloilo",
+   "price": 160000,
+   "mortgage": 80000,
+   "rent": [
+    12000,
+    60000,
+    180000,
+    500000,
+    700000,
+    900000
+   ],
+   "group": "set3"
+  },
+  {
+   "id": "sq15",
+   "type": "transit",
+   "name": "MRT-3",
+   "model": "mrt",
+   "price": 200000,
+   "mortgage": 100000,
+   "rent": [
+    25000,
+    50000,
+    100000,
+    200000
+   ]
+  },
+  {
+   "id": "sq16",
+   "type": "property",
+   "name": "Dumaguete",
+   "model": "dumaguete",
+   "price": 180000,
+   "mortgage": 90000,
+   "rent": [
+    14000,
+    70000,
+    200000,
+    550000,
+    750000,
+    950000
+   ],
+   "group": "set4"
+  },
+  {
+   "id": "sq17",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "sq18",
+   "type": "property",
+   "name": "Bacolod",
+   "model": "bacolod",
+   "price": 180000,
+   "mortgage": 90000,
+   "rent": [
+    14000,
+    70000,
+    200000,
+    550000,
+    750000,
+    950000
+   ],
+   "group": "set4"
+  },
+  {
+   "id": "sq19",
+   "type": "property",
+   "name": "Davao City",
+   "model": "davao",
+   "price": 200000,
+   "mortgage": 100000,
+   "rent": [
+    16000,
+    80000,
+    220000,
+    600000,
+    800000,
+    1000000
+   ],
+   "group": "set4"
+  },
+  {
+   "id": "sq20",
+   "type": "rest",
+   "name": "Tambayan"
+  },
+  {
+   "id": "sq21",
+   "type": "property",
+   "name": "Siargao",
+   "model": "siargao",
+   "price": 220000,
+   "mortgage": 110000,
+   "rent": [
+    18000,
+    90000,
+    250000,
+    700000,
+    875000,
+    1050000
+   ],
+   "group": "set5"
+  },
+  {
+   "id": "sq22",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "sq23",
+   "type": "property",
+   "name": "Cagayan de Oro",
+   "model": "cdo",
+   "price": 220000,
+   "mortgage": 110000,
+   "rent": [
+    18000,
+    90000,
+    250000,
+    700000,
+    875000,
+    1050000
+   ],
+   "group": "set5"
+  },
+  {
+   "id": "sq24",
+   "type": "property",
+   "name": "Tagaytay",
+   "model": "tagaytay",
+   "price": 240000,
+   "mortgage": 120000,
+   "rent": [
+    20000,
+    100000,
+    300000,
+    750000,
+    925000,
+    1100000
+   ],
+   "group": "set5"
+  },
+  {
+   "id": "sq25",
+   "type": "transit",
+   "name": "Port of Batangas",
+   "model": "roro",
+   "price": 200000,
+   "mortgage": 100000,
+   "rent": [
+    25000,
+    50000,
+    100000,
+    200000
+   ]
+  },
+  {
+   "id": "sq26",
+   "type": "property",
+   "name": "El Nido",
+   "model": "elnido",
+   "price": 260000,
+   "mortgage": 130000,
+   "rent": [
+    22000,
+    110000,
+    330000,
+    800000,
+    975000,
+    1150000
+   ],
+   "group": "set6"
+  },
+  {
+   "id": "sq27",
+   "type": "property",
+   "name": "Mactan",
+   "model": "mactan",
+   "price": 260000,
+   "mortgage": 130000,
+   "rent": [
+    22000,
+    110000,
+    330000,
+    800000,
+    975000,
+    1150000
+   ],
+   "group": "set6"
+  },
+  {
+   "id": "sq28",
+   "type": "utility",
+   "name": "Maynilad",
+   "model": "maynilad",
+   "price": 150000,
+   "mortgage": 75000,
+   "multiplier": [
+    4000,
+    10000
+   ]
+  },
+  {
+   "id": "sq29",
+   "type": "property",
+   "name": "Panglao",
+   "model": "panglao",
+   "price": 280000,
+   "mortgage": 140000,
+   "rent": [
+    24000,
+    120000,
+    360000,
+    850000,
+    1025000,
+    1200000
+   ],
+   "group": "set6"
+  },
+  {
+   "id": "sq30",
+   "type": "patrol",
+   "name": "Huli Ka!"
+  },
+  {
+   "id": "sq31",
+   "type": "property",
+   "name": "Cebu City",
+   "model": "cebu",
+   "price": 300000,
+   "mortgage": 150000,
+   "rent": [
+    26000,
+    130000,
+    390000,
+    900000,
+    1100000,
+    1275000
+   ],
+   "group": "set7"
+  },
+  {
+   "id": "sq32",
+   "type": "property",
+   "name": "Baguio",
+   "model": "baguio",
+   "price": 300000,
+   "mortgage": 150000,
+   "rent": [
+    26000,
+    130000,
+    390000,
+    900000,
+    1100000,
+    1275000
+   ],
+   "group": "set7"
+  },
+  {
+   "id": "sq33",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "sq34",
+   "type": "property",
+   "name": "Boracay",
+   "model": "boracay",
+   "price": 320000,
+   "mortgage": 160000,
+   "rent": [
+    28000,
+    150000,
+    450000,
+    1000000,
+    1200000,
+    1400000
+   ],
+   "group": "set7"
+  },
+  {
+   "id": "sq35",
+   "type": "transit",
+   "name": "NAIA",
+   "model": "naia",
+   "price": 200000,
+   "mortgage": 100000,
+   "rent": [
+    25000,
+    50000,
+    100000,
+    200000
+   ]
+  },
+  {
+   "id": "sq36",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "sq37",
+   "type": "property",
+   "name": "Bonifacio Global City",
+   "model": "bgc",
+   "price": 350000,
+   "mortgage": 175000,
+   "rent": [
+    35000,
+    175000,
+    500000,
+    1100000,
+    1300000,
+    1500000
+   ],
+   "group": "set8"
+  },
+  {
+   "id": "sq38",
+   "type": "tax",
+   "name": "Luxury Tax",
+   "model": "luxury",
+   "amount": 100000
+  },
+  {
+   "id": "sq39",
+   "type": "property",
+   "name": "Makati CBD",
+   "model": "makati",
+   "price": 400000,
+   "mortgage": 200000,
+   "rent": [
+    50000,
+    200000,
+    600000,
+    1400000,
+    1700000,
+    2000000
+   ],
+   "group": "set8"
+  }
+ ],
+ "decks": {
+  "chance": [
+   {
+    "text": "Balikbayan ka! Advance to GO. Nasaan ang pasalubong?",
+    "effect": {
+     "type": "moveTo",
+     "space": "sq00"
+    }
+   },
+   {
+    "text": "Summer na! Fly to Boracay. Your beach body will follow on a later flight.",
+    "effect": {
+     "type": "moveTo",
+     "space": "sq34"
+    }
+   },
+   {
+    "text": "Panagbenga season. Head to Baguio. Bring a jacket, and your ex's hoodie doesn't count.",
+    "effect": {
+     "type": "moveTo",
+     "space": "sq32"
+    }
+   },
+   {
+    "text": "Sinulog is on! Advance to Cebu City. Pit Senyor!",
+    "effect": {
+     "type": "moveTo",
+     "space": "sq31"
+    }
+   },
+   {
+    "text": "Advance to NAIA. 'Boarding na kami,' sabi mo, habang naliligo pa.",
+    "effect": {
+     "type": "moveTo",
+     "space": "sq35"
+    }
+   },
+   {
+    "text": "Rush hour. Advance to the nearest ride and pay double fare if it's owned. Kapit lang.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "Siksikan! Advance to the nearest ride and pay double fare if it's owned. Personal space not included.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "Advance to the nearest utility. If owned, roll and pay 10x. Sino kasi ang nag-aircon buong araw?",
+    "effect": {
+     "type": "nearest",
+     "kind": "utility",
+     "topRate": true
+    }
+   },
+   {
+    "text": "Naiwan mo ang payong mo. Go back 3 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -3
+    }
+   },
+   {
+    "text": "Nanalo ka sa raffle! Collect ₱150,000. Sa wakas, hindi electric fan.",
+    "effect": {
+     "type": "receive",
+     "amount": 150000
+    }
+   },
+   {
+    "text": "Your online selling took off. 'Mine!' Collect ₱50,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 50000
+    }
+   },
+   {
+    "text": "Number coding pala today. Pay ₱15,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 15000
+    }
+   },
+   {
+    "text": "'Ikaw na manlibre, ikaw ang mayaman.' Pay each player ₱50,000.",
+    "effect": {
+     "type": "payEach",
+     "amount": 50000
+    }
+   },
+   {
+    "text": "Typhoon repairs. Pay ₱25,000 per house and ₱100,000 per hotel. Waterproof daw, sabi ng contractor.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 25000,
+     "landmark": 100000
+    }
+   },
+   {
+    "text": "Huli ka! Go straight to jail. 'Boss, baka puwedeng warning lang?' Hindi puwede.",
+    "effect": {
+     "type": "goBrig"
+    }
+   },
+   {
+    "text": "May kakilala ka sa barangay. Get out of jail free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   }
+  ],
+  "chest": [
+   {
+    "text": "Nakalimutan mo ang wallet mo. Advance to GO.",
+    "effect": {
+     "type": "moveTo",
+     "space": "sq00"
+    }
+   },
+   {
+    "text": "13th month pay! Collect ₱200,000. Ubos na by January.",
+    "effect": {
+     "type": "receive",
+     "amount": 200000
+    }
+   },
+   {
+    "text": "Aguinaldo from Ninang. She finally stopped hiding. Collect ₱100,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 100000
+    }
+   },
+   {
+    "text": "Paluwagan payout. Himala, walang tumakbo. Collect ₱100,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 100000
+    }
+   },
+   {
+    "text": "Tax refund. Yes, it happens. Collect ₱20,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 20000
+    }
+   },
+   {
+    "text": "You sold your old phone after 47 'last price?' messages. Collect ₱50,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 50000
+    }
+   },
+   {
+    "text": "Overtime pay arrived. Your social life did not. Collect ₱100,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 100000
+    }
+   },
+   {
+    "text": "Second prize sa singing contest. 'My Way' was wisely avoided. Collect ₱10,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 10000
+    }
+   },
+   {
+    "text": "Sideline paid, after only five follow-ups. Collect ₱25,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 25000
+    }
+   },
+   {
+    "text": "Birthday mo! Collect ₱10,000 from each player. Walang 'utang muna'.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 10000
+    }
+   },
+   {
+    "text": "'Doc, na-Google ko na po.' Consultation fee: ₱50,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 50000
+    }
+   },
+   {
+    "text": "Hospital bill. Pay ₱100,000. Mas masakit pa sa sakit.",
+    "effect": {
+     "type": "pay",
+     "amount": 100000
+    }
+   },
+   {
+    "text": "Tuition fee time. Pay ₱50,000. 'Mag-aral kang mabuti,' sabay iyak.",
+    "effect": {
+     "type": "pay",
+     "amount": 50000
+    }
+   },
+   {
+    "text": "Road repair na naman, same road. Pay ₱40,000 per house and ₱115,000 per hotel.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 40000,
+     "landmark": 115000
+    }
+   },
+   {
+    "text": "Nag-videoke past midnight. Go straight to jail.",
+    "effect": {
+     "type": "goBrig"
+    }
+   },
+   {
+    "text": "Tita mo si Kapitana. Get out of jail free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   }
+  ]
+ }
+}

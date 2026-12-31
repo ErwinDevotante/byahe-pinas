@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biyahe Pinas</title>
+<meta name="claude:search" content="Biyahe Pinas, a 3D property trading board game with two maps: Harbour City and Biyahe Pinas, a tour of the Philippines with modelled landmarks, jeepneys and bangkas. Roll physics dice, buy places, build homes, trade and auction. Play on one screen or with phones as controllers. Board game, dice, real estate, three.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@500;700;800&family=Gabarito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D harbour board"></canvas>
+
+<main id="setup">
+  <h1>Biyahe Pinas</h1>
+  <fieldset id="maps">
+    <legend>Choose a board</legend>
+    <label class="map"><input type="radio" name="map" value="biyahe-pinas" checked><span><b>Pilipinas</b>Sagada to Makati, by jeepney</span></label>
+    <label class="map"><input type="radio" name="map" value="harbour-city"><span><b>Harbour City</b>A little seaside town</span></label>
+    <label class="map" id="mine" hidden><input type="radio" name="map" value="own"><span><b id="mineName"></b>Your board file</span></label>
+  </fieldset>
+  <fieldset id="house">
+    <legend>House rules</legend>
+    <label><input type="checkbox" id="r-pot"><span id="potText"></span></label>
+    <label><input type="checkbox" id="r-double"><span id="doubleText"></span></label>
+    <label id="extraRow"><input type="checkbox" id="r-extra" checked><span id="extraText"></span></label>
+    <label>Game length <select id="r-rounds"><option value="0">Until one player is left</option><option value="10">10 rounds</option><option value="15" selected>15 rounds</option><option value="20">20 rounds</option><option value="30">30 rounds</option></select></label>
+    <label id="timerRow">Turn timer <select id="r-timer"><option value="0">Off</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
+    <label id="auctionRow"><input type="checkbox" id="r-auction" checked>Auction places that nobody buys (with phones)</label>
+  </fieldset>
+  <p id="problem" role="alert"></p>
+  <button id="room" class="go" hidden>Play with phones</button>
+  <button id="resume" hidden></button>
+  <p id="noroom" hidden>This preview has no room server, so phones cannot join here. They can once the game is on Cloudflare.</p>
+  <details id="local">
+    <summary>Play on this screen only</summary>
+    <div id="roster"></div>
+    <button id="again" hidden>Continue your last game</button>
+    <button id="start" class="go" disabled>Building the board…</button>
+  </details>
+  <label class="file">Load a board (JSON)<input id="file" type="file" accept=".json,application/json"></label>
+</main>
+
+<main id="lobby" hidden>
+  <h2>Scan to join</h2>
+  <div id="qr" role="img" aria-label="QR code to join this room"></div>
+  <p id="code"></p>
+  <p id="link"></p>
+  <ul id="seats"></ul>
+  <button id="addbot">Add a computer player</button>
+  <p id="lobbyNote" role="status"></p>
+  <button id="go" class="go" disabled>Waiting for 2 players</button>
+  <button id="leave">Back</button>
+</main>
+
+<section id="game" hidden>
+  <ol id="players"></ol>
+  <div id="tools">
+    <button id="cam" aria-label="Camera view">Camera: cinematic</button>
+    <button id="pace">Speed: normal</button>
+    <button id="full">Full screen</button>
+    <button id="snd" aria-pressed="true">Sound on</button>
+  </div>
+  <p id="news" hidden><b></b><span></span></p>
+  <div id="recap" hidden><h2>Final standings</h2><ol></ol><svg viewBox="0 0 460 170" role="img" aria-label="Net worth by round"></svg><p>Net worth by round</p></div>
+  <div id="dock">
+    <b id="timer" role="timer" hidden></b>
+    <p id="say" aria-live="polite"></p>
+    <div id="acts"></div>
+  </div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
