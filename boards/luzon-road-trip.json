@@ -1,0 +1,832 @@
+{
+ "schemaVersion": 1,
+ "name": "Luzon Road Trip",
+ "theme": "pinas",
+ "look": "luzon",
+ "currency": {
+  "symbol": "₱",
+  "startingCash": 1700000,
+  "passStart": 240000
+ },
+ "rules": {
+  "brigFine": 60000,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "Far north",
+   "color": "#8b4a2b",
+   "buildCost": 60000
+  },
+  {
+   "id": "set2",
+   "name": "Ilocos",
+   "color": "#4fb3d9",
+   "buildCost": 60000
+  },
+  {
+   "id": "set3",
+   "name": "Cordillera",
+   "color": "#d9408f",
+   "buildCost": 110000
+  },
+  {
+   "id": "set4",
+   "name": "West coast",
+   "color": "#ef8a1f",
+   "buildCost": 110000
+  },
+  {
+   "id": "set5",
+   "name": "Gitnang Luzon",
+   "color": "#d3222c",
+   "buildCost": 160000
+  },
+  {
+   "id": "set6",
+   "name": "Timog",
+   "color": "#e8c51c",
+   "buildCost": 160000
+  },
+  {
+   "id": "set7",
+   "name": "Bicolandia",
+   "color": "#1f9d55",
+   "buildCost": 210000
+  },
+  {
+   "id": "set8",
+   "name": "Weekend getaway",
+   "color": "#1c56b0",
+   "buildCost": 210000
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "GO"
+  },
+  {
+   "id": "batanes",
+   "type": "property",
+   "name": "Batanes",
+   "model": "batanes",
+   "group": "set1",
+   "price": 70000,
+   "mortgage": 35000,
+   "rent": [
+    5000,
+    25000,
+    75000,
+    175000,
+    225000,
+    275000
+   ]
+  },
+  {
+   "id": "card-0",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "pagudpud",
+   "type": "property",
+   "name": "Pagudpud",
+   "model": "pagudpud",
+   "group": "set1",
+   "price": 80000,
+   "mortgage": 40000,
+   "rent": [
+    6000,
+    30000,
+    85000,
+    200000,
+    255000,
+    310000
+   ]
+  },
+  {
+   "id": "laoag",
+   "type": "property",
+   "name": "Laoag",
+   "model": "laoag",
+   "group": "set2",
+   "price": 110000,
+   "mortgage": 55000,
+   "rent": [
+    9000,
+    40000,
+    120000,
+    285000,
+    365000,
+    445000
+   ]
+  },
+  {
+   "id": "night-bus-north",
+   "type": "transit",
+   "name": "Night Bus North",
+   "model": "busway",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "toll-fees",
+   "type": "tax",
+   "name": "Toll Fees",
+   "model": "bir",
+   "amount": 150000
+  },
+  {
+   "id": "paoay",
+   "type": "property",
+   "name": "Paoay",
+   "model": "paoay",
+   "group": "set2",
+   "price": 115000,
+   "mortgage": 60000,
+   "rent": [
+    9000,
+    45000,
+    125000,
+    300000,
+    380000,
+    465000
+   ]
+  },
+  {
+   "id": "vigan",
+   "type": "property",
+   "name": "Vigan",
+   "model": "vigan",
+   "group": "set2",
+   "price": 130000,
+   "mortgage": 65000,
+   "rent": [
+    10000,
+    50000,
+    140000,
+    335000,
+    430000,
+    525000
+   ]
+  },
+  {
+   "id": "card-1",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "Kulungan"
+  },
+  {
+   "id": "sagada",
+   "type": "property",
+   "name": "Sagada",
+   "model": "sagada",
+   "group": "set3",
+   "price": 150000,
+   "mortgage": 75000,
+   "rent": [
+    12000,
+    60000,
+    170000,
+    400000,
+    515000,
+    625000
+   ]
+  },
+  {
+   "id": "banaue",
+   "type": "property",
+   "name": "Banaue",
+   "model": "banaue",
+   "group": "set3",
+   "price": 155000,
+   "mortgage": 80000,
+   "rent": [
+    12000,
+    60000,
+    175000,
+    415000,
+    530000,
+    645000
+   ]
+  },
+  {
+   "id": "bangui-wind-farm",
+   "type": "utility",
+   "name": "Bangui Wind Farm",
+   "model": "windfarm",
+   "price": 160000,
+   "mortgage": 80000,
+   "multiplier": [
+    5000,
+    11000
+   ]
+  },
+  {
+   "id": "baguio",
+   "type": "property",
+   "name": "Baguio",
+   "model": "baguio",
+   "group": "set3",
+   "price": 170000,
+   "mortgage": 85000,
+   "rent": [
+    14000,
+    65000,
+    190000,
+    455000,
+    580000,
+    710000
+   ]
+  },
+  {
+   "id": "bicol-express-train",
+   "type": "transit",
+   "name": "Bicol Express Train",
+   "model": "lrt",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "hundred-islands",
+   "type": "property",
+   "name": "Hundred Islands",
+   "model": "hundred",
+   "group": "set4",
+   "price": 190000,
+   "mortgage": 95000,
+   "rent": [
+    16000,
+    75000,
+    220000,
+    525000,
+    670000,
+    820000
+   ]
+  },
+  {
+   "id": "card-2",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "la-union",
+   "type": "property",
+   "name": "La Union",
+   "model": "launion",
+   "group": "set4",
+   "price": 195000,
+   "mortgage": 100000,
+   "rent": [
+    16000,
+    80000,
+    225000,
+    540000,
+    690000,
+    840000
+   ]
+  },
+  {
+   "id": "subic",
+   "type": "property",
+   "name": "Subic",
+   "model": "subic",
+   "group": "set4",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    17000,
+    85000,
+    245000,
+    580000,
+    745000,
+    905000
+   ]
+  },
+  {
+   "id": "rest",
+   "type": "rest",
+   "name": "Tambayan"
+  },
+  {
+   "id": "san-fernando",
+   "type": "property",
+   "name": "San Fernando",
+   "model": "pampanga",
+   "group": "set5",
+   "price": 230000,
+   "mortgage": 115000,
+   "rent": [
+    20000,
+    95000,
+    275000,
+    655000,
+    840000,
+    1025000
+   ]
+  },
+  {
+   "id": "card-3",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "clark",
+   "type": "property",
+   "name": "Clark",
+   "model": "clark",
+   "group": "set5",
+   "price": 235000,
+   "mortgage": 120000,
+   "rent": [
+    20000,
+    95000,
+    280000,
+    670000,
+    855000,
+    1045000
+   ]
+  },
+  {
+   "id": "malolos",
+   "type": "property",
+   "name": "Malolos",
+   "model": "malolos",
+   "group": "set5",
+   "price": 250000,
+   "mortgage": 125000,
+   "rent": [
+    21000,
+    105000,
+    300000,
+    715000,
+    910000,
+    1110000
+   ]
+  },
+  {
+   "id": "batangas-pier",
+   "type": "transit",
+   "name": "Batangas Pier",
+   "model": "roro",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "lucban",
+   "type": "property",
+   "name": "Lucban",
+   "model": "lucban",
+   "group": "set6",
+   "price": 270000,
+   "mortgage": 135000,
+   "rent": [
+    24000,
+    115000,
+    335000,
+    795000,
+    1015000,
+    1235000
+   ]
+  },
+  {
+   "id": "pagsanjan",
+   "type": "property",
+   "name": "Pagsanjan",
+   "model": "pagsanjan",
+   "group": "set6",
+   "price": 275000,
+   "mortgage": 140000,
+   "rent": [
+    24000,
+    115000,
+    340000,
+    810000,
+    1035000,
+    1260000
+   ]
+  },
+  {
+   "id": "angat-dam",
+   "type": "utility",
+   "name": "Angat Dam",
+   "model": "dam",
+   "price": 160000,
+   "mortgage": 80000,
+   "multiplier": [
+    5000,
+    11000
+   ]
+  },
+  {
+   "id": "taal",
+   "type": "property",
+   "name": "Taal",
+   "model": "taal",
+   "group": "set6",
+   "price": 290000,
+   "mortgage": 145000,
+   "rent": [
+    26000,
+    125000,
+    360000,
+    850000,
+    1090000,
+    1330000
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Huli Ka!"
+  },
+  {
+   "id": "donsol",
+   "type": "property",
+   "name": "Donsol",
+   "model": "donsol",
+   "group": "set7",
+   "price": 310000,
+   "mortgage": 155000,
+   "rent": [
+    28000,
+    135000,
+    395000,
+    940000,
+    1200000,
+    1465000
+   ]
+  },
+  {
+   "id": "caramoan",
+   "type": "property",
+   "name": "Caramoan",
+   "model": "caramoan",
+   "group": "set7",
+   "price": 315000,
+   "mortgage": 160000,
+   "rent": [
+    29000,
+    135000,
+    400000,
+    955000,
+    1220000,
+    1485000
+   ]
+  },
+  {
+   "id": "card-4",
+   "type": "event",
+   "name": "Tsansa",
+   "deck": "chance"
+  },
+  {
+   "id": "legazpi",
+   "type": "property",
+   "name": "Legazpi",
+   "model": "mayon",
+   "group": "set7",
+   "price": 330000,
+   "mortgage": 165000,
+   "rent": [
+    30000,
+    145000,
+    420000,
+    1000000,
+    1280000,
+    1555000
+   ]
+  },
+  {
+   "id": "clark-airport",
+   "type": "transit",
+   "name": "Clark Airport",
+   "model": "naia",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "pasalubong",
+   "type": "tax",
+   "name": "Pasalubong",
+   "model": "luxury",
+   "amount": 90000
+  },
+  {
+   "id": "nasugbu",
+   "type": "property",
+   "name": "Nasugbu",
+   "model": "nasugbu",
+   "group": "set8",
+   "price": 365000,
+   "mortgage": 185000,
+   "rent": [
+    34000,
+    165000,
+    475000,
+    1135000,
+    1455000,
+    1770000
+   ]
+  },
+  {
+   "id": "card-5",
+   "type": "event",
+   "name": "Bayanihan Fund",
+   "deck": "chest"
+  },
+  {
+   "id": "tagaytay",
+   "type": "property",
+   "name": "Tagaytay",
+   "model": "tagaytay",
+   "group": "set8",
+   "price": 420000,
+   "mortgage": 210000,
+   "rent": [
+    39000,
+    190000,
+    550000,
+    1305000,
+    1675000,
+    2040000
+   ]
+  }
+ ],
+ "decks": {
+  "chance": [
+   {
+    "text": "Sunrise sa Sagada. Gising na, alas-tres pa lang.",
+    "effect": {
+     "type": "moveTo",
+     "space": "sagada"
+    }
+   },
+   {
+    "text": "Surf lesson muna. Go to La Union.",
+    "effect": {
+     "type": "moveTo",
+     "space": "la-union"
+    }
+   },
+   {
+    "text": "Bulalo weather. Drive up to Tagaytay.",
+    "effect": {
+     "type": "moveTo",
+     "space": "tagaytay"
+    }
+   },
+   {
+    "text": "Nasiraan sa NLEX. Catch the nearest ride and pay double fare.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "Mali ang Waze. Go back 4 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -4
+    }
+   },
+   {
+    "text": "Nanalo ang lantern ninyo. Collect ₱140,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 140000
+    }
+   },
+   {
+    "text": "Free taste sa pasalubong center. Collect ₱25,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 25000
+    }
+   },
+   {
+    "text": "Naubusan ng gas sa bundok. Pay ₱35,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 35000
+    }
+   },
+   {
+    "text": "Ikaw ang nag-yaya, ikaw ang sagot sa toll. Pay each player ₱30,000.",
+    "effect": {
+     "type": "payEach",
+     "amount": 30000
+    }
+   },
+   {
+    "text": "Overspeeding sa expressway. Straight to Kulungan.",
+    "effect": {
+     "type": "goBrig"
+    }
+   }
+  ],
+  "chest": [
+   {
+    "text": "Balik sa simula, naiwan ang baon. Advance to GO.",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Nabenta ang strawberry jam mo. Collect ₱90,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 90000
+    }
+   },
+   {
+    "text": "Travel allowance. Collect ₱120,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 120000
+    }
+   },
+   {
+    "text": "Nahanap ang limandaan sa lumang jacket. Collect ₱30,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 30000
+    }
+   },
+   {
+    "text": "Ambagan sa gas. Collect ₱25,000 from each player.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 25000
+    }
+   },
+   {
+    "text": "Walis tambo, tatlong piraso. Pay ₱20,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 20000
+    }
+   },
+   {
+    "text": "Flat ang gulong. Pay ₱60,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 60000
+    }
+   },
+   {
+    "text": "Bagyo season repairs. Pay ₱30,000 per house and ₱120,000 per landmark.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 30000,
+     "landmark": 120000
+    }
+   },
+   {
+    "text": "Kababayan ang checkpoint. Get out of Kulungan free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "Sumakto ang long weekend. Collect ₱60,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 60000
+    }
+   }
+  ]
+ },
+ "news": [
+  {
+   "title": "Holy Week exodus",
+   "text": "Everyone leaves the city. Rides charge double.",
+   "effect": {
+    "types": [
+     "transit"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Amihan",
+   "text": "Cold and clear. The Cordillera charges double.",
+   "effect": {
+    "models": [
+     "sagada",
+     "banaue",
+     "baguio"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Typhoon signal",
+   "text": "Beach rents are halved.",
+   "effect": {
+    "models": [
+     "pagudpud",
+     "launion",
+     "nasugbu",
+     "caramoan"
+    ],
+    "rent": 0.5
+   },
+   "sky": "rain"
+  },
+  {
+   "title": "Giant Lantern Festival",
+   "text": "San Fernando lights up. Gitnang Luzon charges double.",
+   "effect": {
+    "models": [
+     "pampanga",
+     "clark",
+     "malolos"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Mayon is restless",
+   "text": "Bicolandia rents are halved.",
+   "effect": {
+    "models": [
+     "donsol",
+     "caramoan",
+     "mayon"
+    ],
+    "rent": 0.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Bonus month",
+   "text": "GO pays half as much again.",
+   "effect": {
+    "pass": 1.5
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "No wind, low water",
+   "text": "Utilities earn nothing.",
+   "effect": {
+    "types": [
+     "utility"
+    ],
+    "rent": 0
+   },
+   "sky": "dark"
+  },
+  {
+   "title": "Free lumber",
+   "text": "Buildings cost half this round.",
+   "effect": {
+    "build": 0.5
+   },
+   "sky": ""
+  }
+ ]
+}

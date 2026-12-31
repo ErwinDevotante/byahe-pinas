@@ -1,0 +1,830 @@
+{
+ "schemaVersion": 1,
+ "name": "Tara, Kain!",
+ "theme": "pinas",
+ "look": "kain",
+ "currency": {
+  "symbol": "₱",
+  "startingCash": 1500000,
+  "passStart": 260000
+ },
+ "rules": {
+  "brigFine": 60000,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "Tusok-tusok",
+   "color": "#8b4a2b",
+   "buildCost": 60000
+  },
+  {
+   "id": "set2",
+   "name": "Sa kanto",
+   "color": "#4fb3d9",
+   "buildCost": 60000
+  },
+  {
+   "id": "set3",
+   "name": "Almusal",
+   "color": "#d9408f",
+   "buildCost": 110000
+  },
+  {
+   "id": "set4",
+   "name": "Handaan",
+   "color": "#ef8a1f",
+   "buildCost": 110000
+  },
+  {
+   "id": "set5",
+   "name": "Ulam",
+   "color": "#d3222c",
+   "buildCost": 160000
+  },
+  {
+   "id": "set6",
+   "name": "Pasko",
+   "color": "#e8c51c",
+   "buildCost": 160000
+  },
+  {
+   "id": "set7",
+   "name": "Panghimagas",
+   "color": "#1f9d55",
+   "buildCost": 210000
+  },
+  {
+   "id": "set8",
+   "name": "Bida",
+   "color": "#1c56b0",
+   "buildCost": 210000
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "Kainan na!"
+  },
+  {
+   "id": "fishball",
+   "type": "property",
+   "name": "Fishball",
+   "model": "fishball",
+   "group": "set1",
+   "price": 70000,
+   "mortgage": 35000,
+   "rent": [
+    5000,
+    25000,
+    75000,
+    175000,
+    225000,
+    275000
+   ]
+  },
+  {
+   "id": "card-0",
+   "type": "event",
+   "name": "Luto ni Lola",
+   "deck": "chance"
+  },
+  {
+   "id": "kwek-kwek",
+   "type": "property",
+   "name": "Kwek-kwek",
+   "model": "kwek",
+   "group": "set1",
+   "price": 80000,
+   "mortgage": 40000,
+   "rent": [
+    6000,
+    30000,
+    85000,
+    200000,
+    255000,
+    310000
+   ]
+  },
+  {
+   "id": "balut",
+   "type": "property",
+   "name": "Balut",
+   "model": "balut",
+   "group": "set2",
+   "price": 110000,
+   "mortgage": 55000,
+   "rent": [
+    9000,
+    40000,
+    120000,
+    285000,
+    365000,
+    445000
+   ]
+  },
+  {
+   "id": "kariton",
+   "type": "transit",
+   "name": "Kariton",
+   "model": "kariton",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "service-charge",
+   "type": "tax",
+   "name": "Service Charge",
+   "model": "service",
+   "amount": 150000
+  },
+  {
+   "id": "isaw",
+   "type": "property",
+   "name": "Isaw",
+   "model": "isaw",
+   "group": "set2",
+   "price": 115000,
+   "mortgage": 60000,
+   "rent": [
+    9000,
+    45000,
+    125000,
+    300000,
+    380000,
+    465000
+   ]
+  },
+  {
+   "id": "taho",
+   "type": "property",
+   "name": "Taho",
+   "model": "taho",
+   "group": "set2",
+   "price": 130000,
+   "mortgage": 65000,
+   "rent": [
+    10000,
+    50000,
+    140000,
+    335000,
+    430000,
+    525000
+   ]
+  },
+  {
+   "id": "card-1",
+   "type": "event",
+   "name": "Merienda",
+   "deck": "chest"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "Hugasan"
+  },
+  {
+   "id": "pandesal",
+   "type": "property",
+   "name": "Pandesal",
+   "model": "pandesal",
+   "group": "set3",
+   "price": 150000,
+   "mortgage": 75000,
+   "rent": [
+    12000,
+    60000,
+    170000,
+    400000,
+    515000,
+    625000
+   ]
+  },
+  {
+   "id": "champorado",
+   "type": "property",
+   "name": "Champorado",
+   "model": "champorado",
+   "group": "set3",
+   "price": 155000,
+   "mortgage": 80000,
+   "rent": [
+    12000,
+    60000,
+    175000,
+    415000,
+    530000,
+    645000
+   ]
+  },
+  {
+   "id": "lpg",
+   "type": "utility",
+   "name": "LPG",
+   "model": "lpg",
+   "price": 160000,
+   "mortgage": 80000,
+   "multiplier": [
+    5000,
+    11000
+   ]
+  },
+  {
+   "id": "tapsilog",
+   "type": "property",
+   "name": "Tapsilog",
+   "model": "tapsilog",
+   "group": "set3",
+   "price": 170000,
+   "mortgage": 85000,
+   "rent": [
+    14000,
+    65000,
+    190000,
+    455000,
+    580000,
+    710000
+   ]
+  },
+  {
+   "id": "sorbetes-cart",
+   "type": "transit",
+   "name": "Sorbetes Cart",
+   "model": "sorbetes",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "lumpia",
+   "type": "property",
+   "name": "Lumpia",
+   "model": "lumpia",
+   "group": "set4",
+   "price": 190000,
+   "mortgage": 95000,
+   "rent": [
+    16000,
+    75000,
+    220000,
+    525000,
+    670000,
+    820000
+   ]
+  },
+  {
+   "id": "card-2",
+   "type": "event",
+   "name": "Luto ni Lola",
+   "deck": "chance"
+  },
+  {
+   "id": "pancit",
+   "type": "property",
+   "name": "Pancit",
+   "model": "pancit",
+   "group": "set4",
+   "price": 195000,
+   "mortgage": 100000,
+   "rent": [
+    16000,
+    80000,
+    225000,
+    540000,
+    690000,
+    840000
+   ]
+  },
+  {
+   "id": "sisig",
+   "type": "property",
+   "name": "Sisig",
+   "model": "sisig",
+   "group": "set4",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    17000,
+    85000,
+    245000,
+    580000,
+    745000,
+    905000
+   ]
+  },
+  {
+   "id": "rest",
+   "type": "rest",
+   "name": "Dessert Bar"
+  },
+  {
+   "id": "adobo",
+   "type": "property",
+   "name": "Adobo",
+   "model": "adobo",
+   "group": "set5",
+   "price": 230000,
+   "mortgage": 115000,
+   "rent": [
+    20000,
+    95000,
+    275000,
+    655000,
+    840000,
+    1025000
+   ]
+  },
+  {
+   "id": "card-3",
+   "type": "event",
+   "name": "Merienda",
+   "deck": "chest"
+  },
+  {
+   "id": "sinigang",
+   "type": "property",
+   "name": "Sinigang",
+   "model": "sinigang",
+   "group": "set5",
+   "price": 235000,
+   "mortgage": 120000,
+   "rent": [
+    20000,
+    95000,
+    280000,
+    670000,
+    855000,
+    1045000
+   ]
+  },
+  {
+   "id": "kare-kare",
+   "type": "property",
+   "name": "Kare-kare",
+   "model": "karekare",
+   "group": "set5",
+   "price": 250000,
+   "mortgage": 125000,
+   "rent": [
+    21000,
+    105000,
+    300000,
+    715000,
+    910000,
+    1110000
+   ]
+  },
+  {
+   "id": "food-truck",
+   "type": "transit",
+   "name": "Food Truck",
+   "model": "foodtruck",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "bibingka",
+   "type": "property",
+   "name": "Bibingka",
+   "model": "bibingka",
+   "group": "set6",
+   "price": 270000,
+   "mortgage": 135000,
+   "rent": [
+    24000,
+    115000,
+    335000,
+    795000,
+    1015000,
+    1235000
+   ]
+  },
+  {
+   "id": "puto-bumbong",
+   "type": "property",
+   "name": "Puto bumbong",
+   "model": "putobumbong",
+   "group": "set6",
+   "price": 275000,
+   "mortgage": 140000,
+   "rent": [
+    24000,
+    115000,
+    340000,
+    810000,
+    1035000,
+    1260000
+   ]
+  },
+  {
+   "id": "rice-cooker",
+   "type": "utility",
+   "name": "Rice Cooker",
+   "model": "ricecooker",
+   "price": 160000,
+   "mortgage": 80000,
+   "multiplier": [
+    5000,
+    11000
+   ]
+  },
+  {
+   "id": "leche-flan",
+   "type": "property",
+   "name": "Leche flan",
+   "model": "flan",
+   "group": "set6",
+   "price": 290000,
+   "mortgage": 145000,
+   "rent": [
+    26000,
+    125000,
+    360000,
+    850000,
+    1090000,
+    1330000
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Ubos na!"
+  },
+  {
+   "id": "buko-pie",
+   "type": "property",
+   "name": "Buko pie",
+   "model": "bukopie",
+   "group": "set7",
+   "price": 310000,
+   "mortgage": 155000,
+   "rent": [
+    28000,
+    135000,
+    395000,
+    940000,
+    1200000,
+    1465000
+   ]
+  },
+  {
+   "id": "ube-halaya",
+   "type": "property",
+   "name": "Ube halaya",
+   "model": "ube",
+   "group": "set7",
+   "price": 315000,
+   "mortgage": 160000,
+   "rent": [
+    29000,
+    135000,
+    400000,
+    955000,
+    1220000,
+    1485000
+   ]
+  },
+  {
+   "id": "card-4",
+   "type": "event",
+   "name": "Luto ni Lola",
+   "deck": "chance"
+  },
+  {
+   "id": "halo-halo",
+   "type": "property",
+   "name": "Halo-halo",
+   "model": "halohalo",
+   "group": "set7",
+   "price": 330000,
+   "mortgage": 165000,
+   "rent": [
+    30000,
+    145000,
+    420000,
+    1000000,
+    1280000,
+    1555000
+   ]
+  },
+  {
+   "id": "balut-vendor",
+   "type": "transit",
+   "name": "Balut Vendor",
+   "model": "balutan",
+   "price": 210000,
+   "mortgage": 105000,
+   "rent": [
+    30000,
+    65000,
+    130000,
+    240000
+   ]
+  },
+  {
+   "id": "extra-rice",
+   "type": "tax",
+   "name": "Extra Rice",
+   "model": "extrarice",
+   "amount": 90000
+  },
+  {
+   "id": "crispy-pata",
+   "type": "property",
+   "name": "Crispy pata",
+   "model": "pata",
+   "group": "set8",
+   "price": 365000,
+   "mortgage": 185000,
+   "rent": [
+    34000,
+    165000,
+    475000,
+    1135000,
+    1455000,
+    1770000
+   ]
+  },
+  {
+   "id": "card-5",
+   "type": "event",
+   "name": "Merienda",
+   "deck": "chest"
+  },
+  {
+   "id": "lechon",
+   "type": "property",
+   "name": "Lechon",
+   "model": "lechon",
+   "group": "set8",
+   "price": 420000,
+   "mortgage": 210000,
+   "rent": [
+    39000,
+    190000,
+    550000,
+    1305000,
+    1675000,
+    2040000
+   ]
+  }
+ ],
+ "decks": {
+  "chance": [
+   {
+    "text": "May nagpa-lechon! Takbo.",
+    "effect": {
+     "type": "moveTo",
+     "space": "lechon"
+    }
+   },
+   {
+    "text": "Umuulan. Champorado weather na.",
+    "effect": {
+     "type": "moveTo",
+     "space": "champorado"
+    }
+   },
+   {
+    "text": "Mainit. Halo-halo tayo.",
+    "effect": {
+     "type": "moveTo",
+     "space": "halo-halo"
+    }
+   },
+   {
+    "text": "May tumutunog na bell sa kanto. Chase the nearest cart and pay double.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "Nakalimutan ang sawsawan. Go back 2 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -2
+    }
+   },
+   {
+    "text": "Nanalo sa cooking contest. Collect ₱150,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 150000
+    }
+   },
+   {
+    "text": "Naubos ang paninda mo. Collect ₱70,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 70000
+    }
+   },
+   {
+    "text": "Nasunog ang kanin. Pay ₱25,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 25000
+    }
+   },
+   {
+    "text": "Libre mo raw. Pay each player ₱35,000.",
+    "effect": {
+     "type": "payEach",
+     "amount": 35000
+    }
+   },
+   {
+    "text": "Kumain nang hindi nag-aya. Hugasan ka muna.",
+    "effect": {
+     "type": "goBrig"
+    }
+   }
+  ],
+  "chest": [
+   {
+    "text": "Kain ulit. Advance to Kainan na!",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Nag-tip ang customer. Collect ₱40,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 40000
+    }
+   },
+   {
+    "text": "Catering para sa kasal. Collect ₱180,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 180000
+    }
+   },
+   {
+    "text": "Libreng sabaw. Collect ₱15,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 15000
+    }
+   },
+   {
+    "text": "Potluck. Collect ₱25,000 from each player.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 25000
+    }
+   },
+   {
+    "text": "Unli-rice, hindi pala unli. Pay ₱50,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 50000
+    }
+   },
+   {
+    "text": "Bumili ng bagong kaldero. Pay ₱65,000.",
+    "effect": {
+     "type": "pay",
+     "amount": 65000
+    }
+   },
+   {
+    "text": "Kitchen deep clean. Pay ₱25,000 per house and ₱100,000 per landmark.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 25000,
+     "landmark": 100000
+    }
+   },
+   {
+    "text": "Si Lola na ang bahala sa hugasin. Get out of Hugasan free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "Sinuki ka ng buong barangay. Collect ₱60,000.",
+    "effect": {
+     "type": "receive",
+     "amount": 60000
+    }
+   }
+  ]
+ },
+ "news": [
+  {
+   "title": "Pasko na!",
+   "text": "Bibingka, puto bumbong and leche flan charge double.",
+   "effect": {
+    "models": [
+     "bibingka",
+     "putobumbong",
+     "flan"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Tag-ulan",
+   "text": "Soup weather. Sinigang and champorado charge double.",
+   "effect": {
+    "models": [
+     "sinigang",
+     "champorado"
+    ],
+    "rent": 2
+   },
+   "sky": "rain"
+  },
+  {
+   "title": "Diet week",
+   "text": "Lechon, crispy pata and sisig earn half.",
+   "effect": {
+    "models": [
+     "lechon",
+     "pata",
+     "sisig"
+    ],
+    "rent": 0.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Out of gas",
+   "text": "LPG and the rice cooker earn nothing.",
+   "effect": {
+    "types": [
+     "utility"
+    ],
+    "rent": 0
+   },
+   "sky": "dark"
+  },
+  {
+   "title": "Merienda rush",
+   "text": "Every cart charges double.",
+   "effect": {
+    "types": [
+     "transit"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Fiesta",
+   "text": "The start pays half as much again.",
+   "effect": {
+    "pass": 1.5
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Heat wave",
+   "text": "Halo-halo, buko pie and ube charge double.",
+   "effect": {
+    "models": [
+     "halohalo",
+     "bukopie",
+     "ube"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Borrowed plates",
+   "text": "Buildings cost half this round.",
+   "effect": {
+    "build": 0.5
+   },
+   "sky": ""
+  }
+ ]
+}

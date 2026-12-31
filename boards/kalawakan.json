@@ -1,0 +1,831 @@
+{
+ "schemaVersion": 1,
+ "name": "Kalawakan",
+ "theme": "space",
+ "currency": {
+  "symbol": "Ω",
+  "startingCash": 2000,
+  "passStart": 180
+ },
+ "rules": {
+  "brigFine": 80,
+  "brigTurns": 3,
+  "doublesToBrig": 3,
+  "mortgageInterest": 0.1
+ },
+ "groups": [
+  {
+   "id": "set1",
+   "name": "The Moon",
+   "color": "#8a8fa8",
+   "buildCost": 60
+  },
+  {
+   "id": "set2",
+   "name": "Small worlds",
+   "color": "#4fb3d9",
+   "buildCost": 60
+  },
+  {
+   "id": "set3",
+   "name": "Sunward",
+   "color": "#9a5bd4",
+   "buildCost": 110
+  },
+  {
+   "id": "set4",
+   "name": "Mars",
+   "color": "#e0752c",
+   "buildCost": 110
+  },
+  {
+   "id": "set5",
+   "name": "Moons of Jupiter",
+   "color": "#d9b41c",
+   "buildCost": 160
+  },
+  {
+   "id": "set6",
+   "name": "Saturn system",
+   "color": "#e0508f",
+   "buildCost": 160
+  },
+  {
+   "id": "set7",
+   "name": "Far out",
+   "color": "#2fa57a",
+   "buildCost": 210
+  },
+  {
+   "id": "set8",
+   "name": "Beyond",
+   "color": "#3f5bd8",
+   "buildCost": 210
+  }
+ ],
+ "spaces": [
+  {
+   "id": "start",
+   "type": "start",
+   "name": "Launch Pad"
+  },
+  {
+   "id": "crater-camp",
+   "type": "property",
+   "name": "Crater Camp",
+   "model": "cratercamp",
+   "group": "set1",
+   "price": 70,
+   "mortgage": 35,
+   "rent": [
+    5,
+    25,
+    75,
+    175,
+    225,
+    275
+   ]
+  },
+  {
+   "id": "card-0",
+   "type": "event",
+   "name": "Strange Signal",
+   "deck": "signal"
+  },
+  {
+   "id": "tranquility-base",
+   "type": "property",
+   "name": "Tranquility Base",
+   "model": "tranquility",
+   "group": "set1",
+   "price": 80,
+   "mortgage": 40,
+   "rent": [
+    6,
+    30,
+    85,
+    200,
+    255,
+    310
+   ]
+  },
+  {
+   "id": "deimos",
+   "type": "property",
+   "name": "Deimos",
+   "model": "deimos",
+   "group": "set2",
+   "price": 110,
+   "mortgage": 55,
+   "rent": [
+    9,
+    40,
+    120,
+    285,
+    365,
+    445
+   ]
+  },
+  {
+   "id": "orbital-shuttle",
+   "type": "transit",
+   "name": "Orbital Shuttle",
+   "model": "shuttle",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "fuel-tax",
+   "type": "tax",
+   "name": "Fuel Tax",
+   "model": "fueltax",
+   "amount": 150
+  },
+  {
+   "id": "phobos",
+   "type": "property",
+   "name": "Phobos",
+   "model": "phobos",
+   "group": "set2",
+   "price": 115,
+   "mortgage": 60,
+   "rent": [
+    9,
+    45,
+    125,
+    300,
+    380,
+    465
+   ]
+  },
+  {
+   "id": "ceres",
+   "type": "property",
+   "name": "Ceres",
+   "model": "ceres",
+   "group": "set2",
+   "price": 130,
+   "mortgage": 65,
+   "rent": [
+    10,
+    50,
+    140,
+    335,
+    430,
+    525
+   ]
+  },
+  {
+   "id": "card-1",
+   "type": "event",
+   "name": "Space Cargo",
+   "deck": "cargo"
+  },
+  {
+   "id": "brig",
+   "type": "brig",
+   "name": "Airlock"
+  },
+  {
+   "id": "vesta",
+   "type": "property",
+   "name": "Vesta",
+   "model": "vesta",
+   "group": "set3",
+   "price": 150,
+   "mortgage": 75,
+   "rent": [
+    12,
+    60,
+    170,
+    400,
+    515,
+    625
+   ]
+  },
+  {
+   "id": "mercury",
+   "type": "property",
+   "name": "Mercury",
+   "model": "mercury",
+   "group": "set3",
+   "price": 155,
+   "mortgage": 80,
+   "rent": [
+    12,
+    60,
+    175,
+    415,
+    530,
+    645
+   ]
+  },
+  {
+   "id": "solar-array",
+   "type": "utility",
+   "name": "Solar Array",
+   "model": "solar",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "venus",
+   "type": "property",
+   "name": "Venus",
+   "model": "venus",
+   "group": "set3",
+   "price": 170,
+   "mortgage": 85,
+   "rent": [
+    14,
+    65,
+    190,
+    455,
+    580,
+    710
+   ]
+  },
+  {
+   "id": "space-elevator",
+   "type": "transit",
+   "name": "Space Elevator",
+   "model": "elevator",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "rover-valley",
+   "type": "property",
+   "name": "Rover Valley",
+   "model": "rover",
+   "group": "set4",
+   "price": 190,
+   "mortgage": 95,
+   "rent": [
+    16,
+    75,
+    220,
+    525,
+    670,
+    820
+   ]
+  },
+  {
+   "id": "card-2",
+   "type": "event",
+   "name": "Strange Signal",
+   "deck": "signal"
+  },
+  {
+   "id": "valles-marineris",
+   "type": "property",
+   "name": "Valles Marineris",
+   "model": "valles",
+   "group": "set4",
+   "price": 195,
+   "mortgage": 100,
+   "rent": [
+    16,
+    80,
+    225,
+    540,
+    690,
+    840
+   ]
+  },
+  {
+   "id": "olympus-mons",
+   "type": "property",
+   "name": "Olympus Mons",
+   "model": "olympus",
+   "group": "set4",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    17,
+    85,
+    245,
+    580,
+    745,
+    905
+   ]
+  },
+  {
+   "id": "rest",
+   "type": "rest",
+   "name": "Zero-G Lounge"
+  },
+  {
+   "id": "io",
+   "type": "property",
+   "name": "Io",
+   "model": "io",
+   "group": "set5",
+   "price": 230,
+   "mortgage": 115,
+   "rent": [
+    20,
+    95,
+    275,
+    655,
+    840,
+    1025
+   ]
+  },
+  {
+   "id": "card-3",
+   "type": "event",
+   "name": "Space Cargo",
+   "deck": "cargo"
+  },
+  {
+   "id": "europa",
+   "type": "property",
+   "name": "Europa",
+   "model": "europa",
+   "group": "set5",
+   "price": 235,
+   "mortgage": 120,
+   "rent": [
+    20,
+    95,
+    280,
+    670,
+    855,
+    1045
+   ]
+  },
+  {
+   "id": "ganymede",
+   "type": "property",
+   "name": "Ganymede",
+   "model": "ganymede",
+   "group": "set5",
+   "price": 250,
+   "mortgage": 125,
+   "rent": [
+    21,
+    105,
+    300,
+    715,
+    910,
+    1110
+   ]
+  },
+  {
+   "id": "star-ferry",
+   "type": "transit",
+   "name": "Star Ferry",
+   "model": "starferry",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "enceladus",
+   "type": "property",
+   "name": "Enceladus",
+   "model": "enceladus",
+   "group": "set6",
+   "price": 270,
+   "mortgage": 135,
+   "rent": [
+    24,
+    115,
+    335,
+    795,
+    1015,
+    1235
+   ]
+  },
+  {
+   "id": "titan",
+   "type": "property",
+   "name": "Titan",
+   "model": "titan",
+   "group": "set6",
+   "price": 275,
+   "mortgage": 140,
+   "rent": [
+    24,
+    115,
+    340,
+    810,
+    1035,
+    1260
+   ]
+  },
+  {
+   "id": "oxygen-garden",
+   "type": "utility",
+   "name": "Oxygen Garden",
+   "model": "oxygen",
+   "price": 160,
+   "mortgage": 80,
+   "multiplier": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "saturn-s-rings",
+   "type": "property",
+   "name": "Saturn's Rings",
+   "model": "saturn",
+   "group": "set6",
+   "price": 290,
+   "mortgage": 145,
+   "rent": [
+    26,
+    125,
+    360,
+    850,
+    1090,
+    1330
+   ]
+  },
+  {
+   "id": "patrol",
+   "type": "patrol",
+   "name": "Meteor Alert"
+  },
+  {
+   "id": "uranus",
+   "type": "property",
+   "name": "Uranus",
+   "model": "uranus",
+   "group": "set7",
+   "price": 310,
+   "mortgage": 155,
+   "rent": [
+    28,
+    135,
+    395,
+    940,
+    1200,
+    1465
+   ]
+  },
+  {
+   "id": "neptune",
+   "type": "property",
+   "name": "Neptune",
+   "model": "neptune",
+   "group": "set7",
+   "price": 315,
+   "mortgage": 160,
+   "rent": [
+    29,
+    135,
+    400,
+    955,
+    1220,
+    1485
+   ]
+  },
+  {
+   "id": "card-4",
+   "type": "event",
+   "name": "Strange Signal",
+   "deck": "signal"
+  },
+  {
+   "id": "pluto",
+   "type": "property",
+   "name": "Pluto",
+   "model": "pluto",
+   "group": "set7",
+   "price": 330,
+   "mortgage": 165,
+   "rent": [
+    30,
+    145,
+    420,
+    1000,
+    1280,
+    1555
+   ]
+  },
+  {
+   "id": "wormhole-gate",
+   "type": "transit",
+   "name": "Wormhole Gate",
+   "model": "wormhole",
+   "price": 210,
+   "mortgage": 105,
+   "rent": [
+    30,
+    65,
+    130,
+    240
+   ]
+  },
+  {
+   "id": "space-junk-fee",
+   "type": "tax",
+   "name": "Space Junk Fee",
+   "model": "junk",
+   "amount": 90
+  },
+  {
+   "id": "alpha-centauri",
+   "type": "property",
+   "name": "Alpha Centauri",
+   "model": "alpha",
+   "group": "set8",
+   "price": 365,
+   "mortgage": 185,
+   "rent": [
+    34,
+    165,
+    475,
+    1135,
+    1455,
+    1770
+   ]
+  },
+  {
+   "id": "card-5",
+   "type": "event",
+   "name": "Space Cargo",
+   "deck": "cargo"
+  },
+  {
+   "id": "event-horizon",
+   "type": "property",
+   "name": "Event Horizon",
+   "model": "blackhole",
+   "group": "set8",
+   "price": 420,
+   "mortgage": 210,
+   "rent": [
+    39,
+    190,
+    550,
+    1305,
+    1675,
+    2040
+   ]
+  }
+ ],
+ "decks": {
+  "signal": [
+   {
+    "text": "A voice whispers from the dark. Go to Event Horizon.",
+    "effect": {
+     "type": "moveTo",
+     "space": "event-horizon"
+    }
+   },
+   {
+    "text": "Ice fishing season opens on Europa. Go.",
+    "effect": {
+     "type": "moveTo",
+     "space": "europa"
+    }
+   },
+   {
+    "text": "Your rover wants its birthday song. Go to Rover Valley.",
+    "effect": {
+     "type": "moveTo",
+     "space": "rover-valley"
+    }
+   },
+   {
+    "text": "Gravity assist! Swing to the nearest ride and pay double fare.",
+    "effect": {
+     "type": "nearest",
+     "kind": "transit",
+     "rentX": 2
+    }
+   },
+   {
+    "text": "Low oxygen warning. Go to the nearest utility and pay the top rate.",
+    "effect": {
+     "type": "nearest",
+     "kind": "utility",
+     "topRate": true
+    }
+   },
+   {
+    "text": "You sneezed in zero gravity. Drift back 3 spaces.",
+    "effect": {
+     "type": "moveBy",
+     "steps": -3
+    }
+   },
+   {
+    "text": "First contact, and they tip. Collect Ω200.",
+    "effect": {
+     "type": "receive",
+     "amount": 200
+    }
+   },
+   {
+    "text": "Your helmet fogged up. Pay Ω20 for wipes.",
+    "effect": {
+     "type": "pay",
+     "amount": 20
+    }
+   },
+   {
+    "text": "You ate everyone’s freeze-dried mangoes. Pay each player Ω25.",
+    "effect": {
+     "type": "payEach",
+     "amount": 25
+    }
+   },
+   {
+    "text": "You opened the wrong door. Go to the Airlock.",
+    "effect": {
+     "type": "goBrig"
+    }
+   }
+  ],
+  "cargo": [
+   {
+    "text": "Countdown restarted. Advance to the Launch Pad.",
+    "effect": {
+     "type": "moveTo",
+     "space": "start"
+    }
+   },
+   {
+    "text": "Asteroid full of platinum. Collect Ω220.",
+    "effect": {
+     "type": "receive",
+     "amount": 220
+    }
+   },
+   {
+    "text": "Moon rocks sell well. Collect Ω90.",
+    "effect": {
+     "type": "receive",
+     "amount": 90
+    }
+   },
+   {
+    "text": "Loose change floats past. Collect Ω15.",
+    "effect": {
+     "type": "receive",
+     "amount": 15
+    }
+   },
+   {
+    "text": "You fixed the coffee machine. Collect Ω25 from each player.",
+    "effect": {
+     "type": "receiveEach",
+     "amount": 25
+    }
+   },
+   {
+    "text": "Roaming charges from Earth. Pay Ω90.",
+    "effect": {
+     "type": "pay",
+     "amount": 90
+    }
+   },
+   {
+    "text": "A new space sock. Just one. Pay Ω10.",
+    "effect": {
+     "type": "pay",
+     "amount": 10
+    }
+   },
+   {
+    "text": "Micrometeorite patching. Pay Ω35 per house and Ω130 per landmark.",
+    "effect": {
+     "type": "perBuilding",
+     "house": 35,
+     "landmark": 130
+    }
+   },
+   {
+    "text": "The airlock code is still 1234. Leave the Airlock free.",
+    "effect": {
+     "type": "brigPass"
+    }
+   },
+   {
+    "text": "Solar sail race winner. Collect Ω130.",
+    "effect": {
+     "type": "receive",
+     "amount": 130
+    }
+   }
+  ]
+ },
+ "news": [
+  {
+   "title": "Solar storm",
+   "text": "The Solar Array and Oxygen Garden earn nothing.",
+   "effect": {
+    "types": [
+     "utility"
+    ],
+    "rent": 0
+   },
+   "sky": "dark"
+  },
+  {
+   "title": "Rush to Mars",
+   "text": "Mars rents double.",
+   "effect": {
+    "models": [
+     "rover",
+     "valles",
+     "olympus"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Ring festival",
+   "text": "The Saturn system charges double.",
+   "effect": {
+    "models": [
+     "enceladus",
+     "titan",
+     "saturn"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Wormhole traffic",
+   "text": "Every ride charges double.",
+   "effect": {
+    "types": [
+     "transit"
+    ],
+    "rent": 2
+   },
+   "sky": ""
+  },
+  {
+   "title": "Volcano on Io",
+   "text": "The moons of Jupiter earn half.",
+   "effect": {
+    "models": [
+     "io",
+     "europa",
+     "ganymede"
+    ],
+    "rent": 0.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Mission bonus",
+   "text": "The Launch Pad pays half as much again.",
+   "effect": {
+    "pass": 1.5
+   },
+   "sky": "fiesta"
+  },
+  {
+   "title": "Spare parts",
+   "text": "Buildings cost half this round.",
+   "effect": {
+    "build": 0.5
+   },
+   "sky": ""
+  },
+  {
+   "title": "Pluto is back",
+   "text": "Uranus, Neptune and Pluto charge double.",
+   "effect": {
+    "models": [
+     "uranus",
+     "neptune",
+     "pluto"
+    ],
+    "rent": 2
+   },
+   "sky": "fiesta"
+  }
+ ]
+}

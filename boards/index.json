@@ -1,0 +1,72 @@
+[
+ {
+  "id": "biyahe-pinas",
+  "name": "Pilipinas",
+  "blurb": "Sagada to Makati, by jeepney",
+  "tag": "Philippines",
+  "accent": "#f6bf26"
+ },
+ {
+  "id": "metro-manila",
+  "name": "Metro Manila",
+  "blurb": "Divisoria deals to BGC towers",
+  "tag": "Philippines",
+  "accent": "#f27a5e"
+ },
+ {
+  "id": "luzon-road-trip",
+  "name": "Luzon Road Trip",
+  "blurb": "Batanes to Bicol, windows down",
+  "tag": "Philippines",
+  "accent": "#86c95a"
+ },
+ {
+  "id": "visayas-mindanao",
+  "name": "Visayas at Mindanao",
+  "blurb": "Beaches, fiestas and Mount Apo",
+  "tag": "Philippines",
+  "accent": "#4fc8d4"
+ },
+ {
+  "id": "tara-kain",
+  "name": "Tara, Kain!",
+  "blurb": "Giant food around a sea of ube",
+  "tag": "Philippines",
+  "accent": "#bd96ee"
+ },
+ {
+  "id": "world-tour",
+  "name": "World Tour",
+  "blurb": "Cairo to New York in one night",
+  "tag": "World",
+  "accent": "#62a4f0"
+ },
+ {
+  "id": "asia-express",
+  "name": "Asia Express",
+  "blurb": "Temples, neon and night markets",
+  "tag": "World",
+  "accent": "#f58cb4"
+ },
+ {
+  "id": "grand-europe",
+  "name": "Grand Europe",
+  "blurb": "Castles, canals and night trains",
+  "tag": "World",
+  "accent": "#e6ab55"
+ },
+ {
+  "id": "kalawakan",
+  "name": "Kalawakan",
+  "blurb": "The Moon to the event horizon",
+  "tag": "Out there",
+  "accent": "#a59cf5"
+ },
+ {
+  "id": "harbour-city",
+  "name": "Harbour City",
+  "blurb": "A little seaside town",
+  "tag": "Out there",
+  "accent": "#66cbbd"
+ }
+]

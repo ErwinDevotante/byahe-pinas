@@ -4,7 +4,7 @@ An original 3D property trading game for one shared screen, with phones as contr
 
     npm install
     npm run dev       # local preview at http://localhost:8787
-    npm test          # rules and face-geometry tests, including 480 simulated games
+    npm test          # rules and face-geometry tests, including hundreds of simulated games
     npm run deploy    # needs a Cloudflare login
 
 Open the deployed address on the TV or laptop and choose "Play with phones". Phones scan the QR code.
@@ -19,12 +19,14 @@ If you deployed the earlier version as `deed-rush`, this one deploys as a new Wo
 - `public/js/main.js` host screen. `public/play/` phone controller. `public/js/net.js` reconnecting socket.
 - `public/js/world.js` shared scenery. `public/js/pinas.js` Philippine landmarks, homes, pieces and boats.
 - `public/js/director.js` cameras. `dice.js`, `pieces.js`, `paint.js`, `sound.js`, `kit.js` the rest.
-- `public/boards/` the two boards. `scripts/make-pinas.mjs` rebuilds the Philippine one from `scripts/byahe-source.json`.
+- `public/js/land.js` landmarks for the extra levels. `looks.js` their skies, corners, scenery and pieces.
+- `public/js/surface.js` procedural materials (wood, brick, thatch, leaves and so on), soft edges, baked contact shadows and sky reflections.
+- `public/boards/` the ten levels; `index.json` lists them. `scripts/make-levels.mjs` writes eight of them. `scripts/make-pinas.mjs` rebuilds the Philippine one from `scripts/byahe-source.json`.
 
 - `public/js/bots.js` computer players: moves, bids and which deals they accept.
 - `public/js/cast.js`, `cast.json` ready-made characters (an invented face, nobody's scan).
 - `public/play/shake.js` the dice on the phone: motion sensor, finger swirl, throw.
-- `public/fonts/` Barlow and Alfa Slab One for the phones (Open Font License).
+- `public/fonts/` Barlow, Barlow Semi Condensed, Gabarito and Alfa Slab One (Open Font License).
 - `public/js/extras.js` Diskarte mode: cards, news, secret goals, 5-6 loans.
 - `public/js/modern.js` present-day scenery, traffic, weather, city homes and six more pieces.
 
@@ -37,9 +39,13 @@ If you deployed the earlier version as `deed-rush`, this one deploys as a new Wo
 - `ios/DeedRushFace.swift` is an optional iPhone app that uses the TrueDepth camera through ARKit. It is untested source.
   Web pages cannot read TrueDepth data, so this app is the only way to use that sensor.
 
+## Levels
+Pilipinas, Metro Manila, Luzon Road Trip, Visayas at Mindanao, Tara Kain, World Tour, Asia Express, Grand Europe, Kalawakan and Harbour City.
+To add one: write it in `scripts/make-levels.mjs`, run `node scripts/make-levels.mjs`, import the JSON in `src/worker.js`, and put a 384x240 picture in `public/img/levels/`.
+
 ## Board files
 "Load a board" takes either this game's format or the Biyahe Pinas format. 40 spaces, with `start`, `brig`, `rest` and `patrol` at 0, 10, 20 and 30.
-`"theme": "pinas"` switches on the Philippine set, and a space's `"model"` picks its landmark, such as `vigan` or `naia`.
+`"theme": "pinas"` switches on the Philippine set (`world` and `space` are the others; `look` picks a variant; `news` can hold the level's own news), and a space's `"model"` picks its landmark, such as `vigan` or `naia`.
 
 ## Computer players and turn timer
 The room server plays for computer seats, and for a player whose phone has dropped out if the host taps "Let the computer play".
@@ -48,5 +54,5 @@ With no phone or screen connected, both stop and wait.
 
 ## Not built yet
 Phone hand-over for rent (it is paid automatically).
-three.js, cannon-es and the big screen's fonts load from public CDNs. Bundled: qrcode-generator (MIT), jsQR (Apache 2.0),
+three.js and cannon-es load from a public CDN. Bundled: qrcode-generator (MIT), jsQR (Apache 2.0),
 and MediaPipe Face Mesh in `public/play/vendor` (Apache 2.0).
